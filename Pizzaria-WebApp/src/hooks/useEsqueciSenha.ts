@@ -1,9 +1,16 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
+import { lerResposta } from "../utils/api";
 
-function validar(email: string, novaSenha: string, confirmar: string): string | null {
+function validar(
+    email: string,
+    senhaAtual: string,
+    novaSenha: string,
+    confirmar: string,
+): string | null {
     if (!email) return 'O e-mail é obrigatório.';
     if (!email.includes('@') || !email.includes('.')) return 'Digite um e-mail válido.';
+    if (!senhaAtual) return 'A senha atual é obrigatória.';
     if (!novaSenha) return 'A nova senha é obrigatória.';
     if (novaSenha.length < 6) return 'A senha precisa ter no mínimo 6 caracteres.';
     if (novaSenha !== confirmar) return 'As senhas não coincidem.';
@@ -12,6 +19,7 @@ function validar(email: string, novaSenha: string, confirmar: string): string | 
 
 export default function useEsqueciSenha() {
     const [email, setEmail] = useState('');
+    const [senhaAtual, setSenhaAtual] = useState('');
     const [novaSenha, setNovaSenha] = useState('');
     const [confirmarSenha, setConfirmarSenha] = useState('');
     const [erro, setErro] = useState<string | null>(null);
@@ -22,7 +30,7 @@ export default function useEsqueciSenha() {
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const validacao = validar(email, novaSenha, confirmarSenha);
+        const validacao = validar(email, senhaAtual, novaSenha, confirmarSenha);
         if (validacao) {
             setErro(validacao);
             setSucesso(null);
@@ -37,22 +45,23 @@ export default function useEsqueciSenha() {
             const resposta = await fetch(`${import.meta.env.VITE_API_URL}/usuarios/redefinir-senha`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, novaSenha }),
+                body: JSON.stringify({ email, senhaAtual, novaSenha }),
             });
 
             if (resposta.status >= 500) { navegar('/erro-500'); return; }
-            if (resposta.status === 404 || resposta.status === 400) { navegar('/erro-400'); return; }
 
-            const dados = await resposta.json();
+            const resultado = await lerResposta<{ mensagem?: string }>(resposta);
 
-            if (resposta.ok) {
-                setSucesso('Senha alterada com sucesso!');
-                setEmail('');
-                setNovaSenha('');
-                setConfirmarSenha('');
-            } else {
-                setErro(dados.mensagem || 'Erro ao redefinir senha.');
+            if (!resultado.ok) {
+                setErro(resultado.mensagem || 'Erro ao redefinir senha.');
+                return;
             }
+
+            setSucesso(resultado.dados.mensagem ?? 'Senha alterada com sucesso!');
+            setEmail('');
+            setSenhaAtual('');
+            setNovaSenha('');
+            setConfirmarSenha('');
         } catch {
             navegar('/erro-500');
         } finally {
@@ -63,6 +72,8 @@ export default function useEsqueciSenha() {
     return {
         email,
         setEmail,
+        senhaAtual,
+        setSenhaAtual,
         novaSenha,
         setNovaSenha,
         confirmarSenha,

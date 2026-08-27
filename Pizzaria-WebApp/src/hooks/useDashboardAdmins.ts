@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { lerResposta } from "../utils/api"
 import { useNavigate } from "react-router"
 
 export type Admin = {
@@ -107,7 +108,13 @@ export default function useDashboardAdmins() {
                 body: JSON.stringify({ email: emailConvite, senha: senhaConvite }),
             })
             if (res.status >= 500) { navegar('/erro-500'); return; }
-            if (res.status === 404 || res.status === 400) { navegar('/erro-400'); return; }
+
+            const resultado = await lerResposta<unknown>(res)
+            if (!resultado.ok) {
+                setErro(resultado.mensagem || "Erro ao criar admin.")
+                return
+            }
+
             setEmailConvite("")
             setSenhaConvite("")
             setMostrarFormConvite(false)
@@ -151,15 +158,16 @@ export default function useDashboardAdmins() {
                 body: JSON.stringify({ senhaAtual, novaSenha }),
             })
             if (res.status >= 500) { navegar('/erro-500'); return; }
-            if (res.status === 404 || res.status === 400) { navegar('/erro-400'); return; }
-            const dados = await res.json()
-            if (dados.mensagem === "Senha atualizada com sucesso!") {
-                setSucessoEditar(dados.mensagem)
-                setSenhaAtual("")
-                setNovaSenha("")
-            } else {
-                setErro(dados.mensagem ?? "Erro ao atualizar senha.")
+
+            const resultado = await lerResposta<{ mensagem?: string }>(res)
+            if (!resultado.ok) {
+                setErro(resultado.mensagem || "Erro ao atualizar senha.")
+                return
             }
+
+            setSucessoEditar(resultado.dados.mensagem ?? "Senha atualizada com sucesso!")
+            setSenhaAtual("")
+            setNovaSenha("")
         } catch {
             navegar('/erro-500');
         } finally {

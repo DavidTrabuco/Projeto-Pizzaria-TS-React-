@@ -1,16 +1,16 @@
 services:
   pizzaria-api:
-    build: ./api
+    build: ./API
     container_name: pizzaria-api
     ports:
       - "3001:3000"
     env_file:
-      - ./api/.env
+      - ./API/.env
     networks:
       - pizzaria-network
 
   pizzaria-webapp:
-    build: ./pizzaria-webapp
+    build: ./Pizzaria-WebApp
     container_name: pizzaria-webapp
     ports:
       - "8080:80"

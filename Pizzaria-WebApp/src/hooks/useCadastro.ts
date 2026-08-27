@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { lerResposta } from '../utils/api';
 import { useNavigate } from "react-router";
 
 export function useCadastro() {
@@ -68,16 +69,20 @@ export function useCadastro() {
             });
 
             if (resposta.status >= 500) { navigate('/erro-500'); return; }
-            if (resposta.status === 404 || resposta.status === 400) { navigate('/erro-400'); return; }
 
-            const dados = await resposta.json();
+            const resultado = await lerResposta<{ token?: string }>(resposta);
 
-            if (dados.token) {
-                localStorage.setItem('token_usuario', dados.token);
+            if (!resultado.ok) {
+                setErros({ geral: resultado.mensagem || 'Erro ao cadastrar.' });
+                return;
+            }
+
+            if (resultado.dados.token) {
+                localStorage.setItem('token_usuario', resultado.dados.token);
                 setenviado(true);
                 navigate('/');
             } else {
-                setErros({ geral: dados.mensagem || 'Erro ao cadastrar.' });
+                setErros({ geral: 'Erro ao cadastrar.' });
             }
         } catch {
             navigate('/erro-500');

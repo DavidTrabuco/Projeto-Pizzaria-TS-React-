@@ -138,6 +138,8 @@ describe('useCadastro — chamada à API', () => {
 
     it('salva o token e marca enviado quando API retorna token', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+            ok: true,
+            status: 201,
             json: () => Promise.resolve({ token: 'token-fake-123' })
         }))
 
@@ -154,7 +156,9 @@ describe('useCadastro — chamada à API', () => {
 
     it('exibe erro quando API retorna mensagem de erro', async () => {
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-            json: () => Promise.resolve({ mensagem: 'Email já cadastrado.' })
+            ok: false,
+            status: 409,
+            json: () => Promise.resolve({ message: 'Email já cadastrado.', error: 'Conflict', statusCode: 409 })
         }))
 
         const { result } = renderHook(() => useCadastro(), { wrapper })

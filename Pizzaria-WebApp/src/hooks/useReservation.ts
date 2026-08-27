@@ -98,7 +98,10 @@ export function useReservation() {
             const resposta = await fetch(`${import.meta.env.VITE_API_URL}/reservas`,
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    },
                     body: JSON.stringify({
                         nome: nome,
                         pessoas: Number(pessoas),
@@ -108,7 +111,14 @@ export function useReservation() {
                 });
 
             if (resposta.status >= 500) { navigate('/erro-500'); return; }
-            if (resposta.status === 404 || resposta.status === 400) { navigate('/erro-400'); return; }
+
+            if (resposta.status === 401) {
+                setErroLogar('Sua sessão expirou. Faça login novamente para reservar.');
+                setTimeout(() => navigate('/login'), 3000);
+                return;
+            }
+
+            if (!resposta.ok) { navigate('/erro-400'); return; }
 
             setNome('');
             setPessoas('');

@@ -1,5 +1,6 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { lerResposta } from '../utils/api';
 
 export default function useAdminLogin() {
     const [email, setEmail] = useState('');
@@ -48,15 +49,19 @@ export default function useAdminLogin() {
             });
 
             if (resposta.status >= 500) { navegar('/erro-500'); return; }
-            if (resposta.status === 404 || resposta.status === 400) { navegar('/erro-400'); return; }
 
-            const dados = await resposta.json();
+            const resultado = await lerResposta<{ token?: string }>(resposta);
 
-            if (dados.token) {
-                localStorage.setItem('token_admin', dados.token);
+            if (!resultado.ok) {
+                setErro(resultado.mensagem || 'Email ou senha incorretos.');
+                return;
+            }
+
+            if (resultado.dados.token) {
+                localStorage.setItem('token_admin', resultado.dados.token);
                 navegar('/admin');
             } else {
-                setErro(dados.mensagem || 'Email ou senha incorretos.');
+                setErro('Email ou senha incorretos.');
             }
         } catch {
             navegar('/erro-500');

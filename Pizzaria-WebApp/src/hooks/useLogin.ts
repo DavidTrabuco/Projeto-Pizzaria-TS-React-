@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { lerResposta } from '../utils/api';
 
 function validar(email: string, senha: string): string | null {
     if (!email) return 'O email é obrigatório.';
@@ -41,15 +42,19 @@ export default function useUsuarioLogin(onClose?: () => void) {
             });
 
             if (resposta.status >= 500) { navegar('/erro-500'); return; }
-            if (resposta.status === 404 || resposta.status === 400) { navegar('/erro-400'); return; }
 
-            const dados = await resposta.json();
+            const resultado = await lerResposta<{ token?: string }>(resposta);
 
-            if (dados.token) {
-                localStorage.setItem('token_usuario', dados.token);
+            if (!resultado.ok) {
+                setErro(resultado.mensagem || 'Email ou senha incorretos.');
+                return;
+            }
+
+            if (resultado.dados.token) {
+                localStorage.setItem('token_usuario', resultado.dados.token);
                 navegar('/');
             } else {
-                setErro(dados.mensagem || 'Email ou senha incorretos.');
+                setErro('Email ou senha incorretos.');
             }
         } catch {
             navegar('/erro-500');

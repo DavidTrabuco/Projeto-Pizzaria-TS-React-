@@ -1,0 +1,41 @@
+services:
+  # ============================================
+  # API — NestJS (Web Service)
+  # ============================================
+  - type: web
+    name: pizzaria-api
+    runtime: node
+    plan: free
+    rootDir: API
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Definidas manualmente no painel do Render (nao versionar segredos)
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  # ============================================
+  # WebApp — React + Vite (Static Site)
+  # ============================================
+  - type: web
+    name: pizzaria-webapp
+    runtime: static
+    rootDir: Pizzaria-WebApp
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # URL publica da API acima, ex: https://pizzaria-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      # SPA: qualquer rota cai no index.html (equivalente ao vercel.json)
+      - type: rewrite
+        source: /*
+        destination: /index.html

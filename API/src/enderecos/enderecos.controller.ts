@@ -6,37 +6,43 @@ import { UpdateEnderecoDto } from './dto/update-endereco.dto';
 import { AuthGuard } from '@nestjs/passport';
 
 @ApiTags('enderecos')
-@ApiBearerAuth()
-@UseGuards(AuthGuard('jwtAdmin'))
 @Controller('enderecos')
 export class EnderecosController {
   constructor(private readonly enderecosService: EnderecosService) {}
 
-  @Post()
-  @ApiOperation({ summary: 'Criar endereço' })
-  create(@Body() createEnderecoDto: CreateEnderecoDto) {
-    return this.enderecosService.create(createEnderecoDto);
-  }
-
+  // Endereço da pizzaria exibido na loja → leitura pública.
   @Get()
-  @ApiOperation({ summary: 'Listar todos os endereços' })
+  @ApiOperation({ summary: 'Listar endereços (público)' })
   findAll() {
     return this.enderecosService.findAll();
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Buscar um endereço por ID' })
+  @ApiOperation({ summary: 'Buscar um endereço por ID (público)' })
   findOne(@Param('id') id: string) {
     return this.enderecosService.findOne(id);
   }
 
+  // Alterações só por admin.
+  @Post()
+  @UseGuards(AuthGuard('jwtAdmin'))
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Criar endereço' })
+  create(@Body() createEnderecoDto: CreateEnderecoDto) {
+    return this.enderecosService.create(createEnderecoDto);
+  }
+
   @Patch(':id')
+  @UseGuards(AuthGuard('jwtAdmin'))
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualizar um endereço existente' })
   update(@Param('id') id: string, @Body() updateEnderecoDto: UpdateEnderecoDto) {
     return this.enderecosService.update(id, updateEnderecoDto);
   }
 
   @Delete(':id')
+  @UseGuards(AuthGuard('jwtAdmin'))
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Remover um endereço' })
   remove(@Param('id') id: string) {
     return this.enderecosService.remove(id);

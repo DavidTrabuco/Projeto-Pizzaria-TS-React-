@@ -4,7 +4,7 @@ import useEsqueciSenha from "../../../hooks/useEsqueciSenha";
 import { NavLink } from "react-router";
 
 export default function SenhaScreen() {
-    const { email, setEmail, novaSenha, setNovaSenha, confirmarSenha, setConfirmarSenha, erro, sucesso, carregando, handleSubmit } = useEsqueciSenha();
+    const { email, setEmail, senhaAtual, setSenhaAtual, novaSenha, setNovaSenha, confirmarSenha, setConfirmarSenha, erro, sucesso, carregando, handleSubmit } = useEsqueciSenha();
     return (
         <>
             <section className={SenhaStyles.section}>
@@ -12,7 +12,7 @@ export default function SenhaScreen() {
                     <p className={SenhaStyles.label}>Pizza House</p>
                     <h1 className={SenhaStyles.title}>Redefinir Senha</h1>
                     <div className={SenhaStyles.divider}></div>
-                    <h2 className={SenhaStyles.subtitle}>Digite seu e-mail e escolha uma nova senha</h2>
+                    <h2 className={SenhaStyles.subtitle}>Digite seu e-mail, sua senha atual e escolha uma nova senha</h2>
 
                     <form onSubmit={handleSubmit} className={SenhaStyles.form}>
                         <div className={SenhaStyles.inputGroup}>
@@ -23,6 +23,17 @@ export default function SenhaScreen() {
                                 placeholder="Digite seu e-mail"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
+                            />
+                        </div>
+
+                        <div className={SenhaStyles.inputGroup}>
+                            <label className={SenhaStyles.inputLabel}>Senha Atual</label>
+                            <input
+                                className={SenhaStyles.input}
+                                type="password"
+                                placeholder="Digite sua senha atual"
+                                value={senhaAtual}
+                                onChange={(e) => setSenhaAtual(e.target.value)}
                             />
                         </div>
 

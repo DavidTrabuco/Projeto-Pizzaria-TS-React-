@@ -4,6 +4,7 @@ import { AdminService } from './admin.service';
 import { CreateAdminDto } from './dto/create-admin.dto';
 import { EditarSenhaDto } from './dto/editar-senha.dto';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 
 @ApiTags('Admin')
 @Controller('admin')
@@ -11,10 +12,13 @@ export class AdminController {
   constructor(private readonly adminService: AdminService) {}
 
   @Post('criar')
+  @UseGuards(AuthGuard('jwtAdmin'))
+  @ApiBearerAuth()
   criar(@Body() body: CreateAdminDto) {
     return this.adminService.criar(body.email, body.senha);
   }
 
+  @Throttle({ default: { ttl: 60000, limit: 5 } })
   @Post('login')
   login(@Body() body: CreateAdminDto) {
     return this.adminService.login(body.email, body.senha);

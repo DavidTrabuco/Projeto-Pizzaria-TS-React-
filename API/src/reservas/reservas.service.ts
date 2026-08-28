@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreateReservaDto } from './dto/create-reserva.dto';
@@ -20,14 +20,26 @@ export class ReservasService {
   }
 
   async findOne(id: string) {
-    return this.reservaModel.findById(id);
+    const reserva = await this.reservaModel.findById(id);
+    if (!reserva) {
+      throw new NotFoundException(`Reserva ${id} não encontrada.`);
+    }
+    return reserva;
   }
 
   async update(id: string, updateReservaDto: UpdateReservaDto) {
-    return this.reservaModel.findByIdAndUpdate(id, updateReservaDto, { new: true });
+    const reserva = await this.reservaModel.findByIdAndUpdate(id, updateReservaDto, { new: true });
+    if (!reserva) {
+      throw new NotFoundException(`Reserva ${id} não encontrada.`);
+    }
+    return reserva;
   }
 
   async remove(id: string) {
-    return this.reservaModel.findByIdAndDelete(id);
+    const reserva = await this.reservaModel.findByIdAndDelete(id);
+    if (!reserva) {
+      throw new NotFoundException(`Reserva ${id} não encontrada.`);
+    }
+    return reserva;
   }
 }

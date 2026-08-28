@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreatePedidoDto } from './dto/create-pedido.dto';
@@ -20,14 +20,26 @@ export class PedidosService {
   }
 
   async findOne(id: string) {
-    return this.pedidoModel.findById(id);
+    const pedido = await this.pedidoModel.findById(id);
+    if (!pedido) {
+      throw new NotFoundException(`Pedido ${id} não encontrado.`);
+    }
+    return pedido;
   }
 
   async update(id: string, updatePedidoDto: UpdatePedidoDto) {
-    return this.pedidoModel.findByIdAndUpdate(id, updatePedidoDto, { new: true });
+    const pedido = await this.pedidoModel.findByIdAndUpdate(id, updatePedidoDto, { new: true });
+    if (!pedido) {
+      throw new NotFoundException(`Pedido ${id} não encontrado.`);
+    }
+    return pedido;
   }
 
   async remove(id: string) {
-    return this.pedidoModel.findByIdAndDelete(id);
+    const pedido = await this.pedidoModel.findByIdAndDelete(id);
+    if (!pedido) {
+      throw new NotFoundException(`Pedido ${id} não encontrado.`);
+    }
+    return pedido;
   }
 }

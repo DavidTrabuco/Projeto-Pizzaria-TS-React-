@@ -105,6 +105,7 @@ export function useDashboardReservas() {
 
 
     async function atualizarStatus(id: string, status: Reserva['status']) {
+        const statusAnterior = reservas.find(r => r._id === id)?.status;
         setReservas(prev => prev.map(r => r._id === id ? { ...r, status } : r));
         try {
             const token = localStorage.getItem('token_admin');
@@ -114,7 +115,7 @@ export function useDashboardReservas() {
                 body: JSON.stringify({ status }),
             });
         } catch {
-            setReservas(prev => prev.map(r => r._id === id ? { ...r, status: 'pendente' } : r));
+            setReservas(prev => prev.map(r => r._id === id ? { ...r, status: statusAnterior } : r));
         }
     }
 

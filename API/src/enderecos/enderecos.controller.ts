@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { EnderecosService } from './enderecos.service';
 import { CreateEnderecoDto } from './dto/create-endereco.dto';
@@ -25,6 +25,7 @@ export class EnderecosController {
 
   // Alterações só por admin.
   @Post()
+  @HttpCode(201)
   @UseGuards(AuthGuard('jwtAdmin'))
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Criar endereço' })

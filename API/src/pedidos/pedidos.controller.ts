@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { PedidosService } from './pedidos.service';
@@ -13,6 +13,7 @@ export class PedidosController {
   // Checkout público: a loja permite pedido sem conta (não há vínculo
   // pedido→usuário no schema). Criar segue aberto de propósito.
   @Post()
+  @HttpCode(201)
   create(@Body() createPedidoDto: CreatePedidoDto) {
     return this.pedidosService.create(createPedidoDto);
   }

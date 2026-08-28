@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { ReservasService } from './reservas.service';
@@ -12,6 +12,7 @@ export class ReservasController {
 
   // Reserva exige login. Aceita usuário comum (loja) ou admin (dashboard).
   @Post()
+  @HttpCode(201)
   @UseGuards(AuthGuard(['jwtUsuario', 'jwtAdmin']))
   @ApiBearerAuth()
   create(@Body() createReservaDto: CreateReservaDto) {

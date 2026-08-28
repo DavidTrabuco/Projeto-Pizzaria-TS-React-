@@ -45,9 +45,9 @@ export default function useDashboardPedidos() {
         : pedidos.filter((p) => p.status === filtroStatus)
 
     const totalAguardando  = pedidos.filter((p) => p.status === "pendente").length
-    const totalPreparando  = pedidos.filter((p) => p.status === "pendente").length
-    const totalEntregues   = pedidos.filter((p) => p.status === "confirmado").length
-    const faturamento      = pedidos.filter((p) => p.status === "confirmado").reduce((acc, p) => acc + p.total, 0)
+    const totalPreparando  = pedidos.filter((p) => p.status === "em preparo").length
+    const totalEntregues   = pedidos.filter((p) => p.status === "entregue").length
+    const faturamento      = pedidos.filter((p) => p.status === "entregue").reduce((acc, p) => acc + p.total, 0)
 
     return {
         pedidos: pedidosFiltrados,

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreateEnderecoDto } from './dto/create-endereco.dto';
@@ -20,14 +20,26 @@ export class EnderecosService {
   }
 
   async findOne(id: string) {
-    return this.enderecoModel.findById(id);
+    const endereco = await this.enderecoModel.findById(id);
+    if (!endereco) {
+      throw new NotFoundException(`Endereço ${id} não encontrado.`);
+    }
+    return endereco;
   }
 
   async update(id: string, updateEnderecoDto: UpdateEnderecoDto) {
-    return this.enderecoModel.findByIdAndUpdate(id, updateEnderecoDto, { new: true });
+    const endereco = await this.enderecoModel.findByIdAndUpdate(id, updateEnderecoDto, { new: true });
+    if (!endereco) {
+      throw new NotFoundException(`Endereço ${id} não encontrado.`);
+    }
+    return endereco;
   }
 
   async remove(id: string) {
-    return this.enderecoModel.findByIdAndDelete(id);
+    const endereco = await this.enderecoModel.findByIdAndDelete(id);
+    if (!endereco) {
+      throw new NotFoundException(`Endereço ${id} não encontrado.`);
+    }
+    return endereco;
   }
 }

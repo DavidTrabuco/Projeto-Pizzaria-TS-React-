@@ -3,6 +3,7 @@ import { UsuariosService } from './usuario.service';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { LoginUsuarioDto } from './dto/login-usuario.dto';
 import { ResetSenhaDto } from './dto/reset-senha.dto';
 @ApiTags('Usuarios')
 @Controller('usuarios')
@@ -17,7 +18,7 @@ export class UsuariosController {
 
   @Throttle({ default: { ttl: 60000, limit: 5 } })
   @Post('login')
-  login(@Body() body: CreateUsuarioDto) {
+  login(@Body() body: LoginUsuarioDto) {
     return this.usuariosService.login(body.email, body.senha);
   }
 

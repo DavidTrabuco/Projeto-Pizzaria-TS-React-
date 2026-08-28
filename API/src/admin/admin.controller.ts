@@ -2,6 +2,7 @@ import { Controller, Post, Patch, Body, Get, UseGuards, Request } from '@nestjs/
 import { AuthGuard } from '@nestjs/passport';
 import { AdminService } from './admin.service';
 import { CreateAdminDto } from './dto/create-admin.dto';
+import { LoginAdminDto } from './dto/login-admin.dto';
 import { EditarSenhaDto } from './dto/editar-senha.dto';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -20,7 +21,7 @@ export class AdminController {
 
   @Throttle({ default: { ttl: 60000, limit: 5 } })
   @Post('login')
-  login(@Body() body: CreateAdminDto) {
+  login(@Body() body: LoginAdminDto) {
     return this.adminService.login(body.email, body.senha);
   }
 

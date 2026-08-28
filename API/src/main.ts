@@ -26,7 +26,10 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
-  app.useGlobalPipes(new ValidationPipe({ transform: true }));
+  // whitelist remove campos não declarados no DTO (ex.: "pagamento" que o
+  // checkout manda mas o CreatePedidoDto não usa). Sem forbidNonWhitelisted
+  // de propósito: rejeitar a requisição inteira quebraria esse fluxo real.
+  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
 
   const config = new DocumentBuilder()
     .setTitle('Pizza House API')

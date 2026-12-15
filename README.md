@@ -181,7 +181,7 @@ VITE_API_URL=http://localhost:3000
 ## 📁 Estrutura do Projeto
  
 
-<img width="1850" height="929" alt="image" src="https://github.com/user-attachments/assets/be67fc83-a01c-49ce-914f-bce765de563d" />
+<img width="1000" alt="Página inicial da Pizza House: título &quot;A pizza que chega quente na sua porta&quot;, botões Pedir agora e Ver cardápio" src="docs/home.png" />
 
 
 

@@ -1,4 +1,5 @@
 import { BannerStyles } from "./style";
+import { IconAviso } from "../../ui/Icons";
 
 interface BannerProps {
     onClose: () => void;
@@ -6,13 +7,13 @@ interface BannerProps {
 
 export default function Banner({ onClose }: BannerProps) {
     return (
-        <div className={BannerStyles.container} role="alert">
-            <div className={BannerStyles.iconWrapper}>⚠️</div>
+        <div className={BannerStyles.container} role="region" aria-label="Aviso de portfólio">
+            <IconAviso className={BannerStyles.icon} width={24} height={24} />
 
             <div className={BannerStyles.textWrapper}>
-                <p className={BannerStyles.title}>Aviso de Portfólio</p>
+                <p className={BannerStyles.title}>Projeto de portfólio</p>
                 <p className={BannerStyles.message}>
-                    Este é um projeto de portfólio. Não insira dados pessoais reais — as informações são armazenadas em banco de dados e podem ser apagadas a qualquer momento.
+                    Não insira dados pessoais reais. As informações ficam em um banco de dados e podem ser apagadas a qualquer momento.
                 </p>
             </div>
 

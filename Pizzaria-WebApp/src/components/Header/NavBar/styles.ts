@@ -3,95 +3,111 @@ export const NavBarStyles = {
     backgroundColor: `
         fixed top-0 left-0 right-0 z-50
         w-full
-        bg-red-950/20 backdrop-blur-md
+        bg-forno/90 backdrop-blur-md
+        border-b border-borda-brasa/60
     `,
 
     default: `
-        flex items-center justify-between
+        flex items-center justify-between gap-4
         mx-auto max-w-7xl
-        px-6 lg:px-8 h-20
+        px-4 sm:px-6 lg:px-8 h-20
     `,
 
     navCenter: `
         hidden md:flex
-        items-center gap-8
+        items-center gap-6 lg:gap-8
     `,
 
-    itemMenu: `
-        inline-block
-        font-medium text-lg
-        transition-all duration-300 hover:-translate-y-1
-    `,
-
-    itemTheme: "text-white hover:text-orange-500",
+    itemTheme: "text-massa-suave text-sm",
 
     itemMenuTheme: `
-        inline-block
-        font-medium text-lg
-        text-white hover:text-orange-500
-        transition-all duration-300 hover:-translate-y-1
+        inline-flex items-center min-h-11
+        font-semibold text-base
+        text-massa-suave hover:text-massa
+        border-b-2 border-transparent
+        transition-colors duration-200
+    `,
+
+    itemAtivo: `
+        inline-flex items-center min-h-11
+        font-semibold text-base
+        text-massa
+        border-b-2 border-brasa
     `,
 
     button: `
-        hidden md:block
-        rounded-full
-        bg-gradient-to-r from-orange-500 to-red-600
-        px-6 py-2.5
-        text-sm font-semibold text-white
-        shadow-md
-        transition-all duration-300
-        hover:scale-105 hover:-translate-y-1
-        hover:shadow-orange-500/50 hover:shadow-lg
-        cursor-pointer
+        hidden md:inline-flex items-center
+        h-11 px-5
+        rounded-xl
+        bg-brasa text-tinta
+        text-sm font-semibold
+        transition-colors duration-200
+        hover:bg-brasa-forte
     `,
 
     buttonLogin: `
-        hidden md:block
-        rounded-full
-        bg-transparent border border-white/40
-        px-6 py-2.5
-        text-sm font-semibold text-white
-        transition-all duration-300
-        hover:border-orange-400 hover:text-orange-400
-        hover:scale-105 hover:-translate-y-1
+        hidden md:inline-flex items-center
+        h-11 px-5
+        rounded-xl
+        bg-transparent border border-borda-brasa
+        text-sm font-semibold text-massa
+        transition-colors duration-200
+        hover:border-brasa
+        cursor-pointer
+    `,
+
+    buttonLoginVisivel: `
+        inline-flex items-center
+        h-11 px-5
+        rounded-xl
+        bg-transparent border border-borda-brasa
+        text-sm font-semibold text-massa
+        transition-colors duration-200
+        hover:border-brasa
         cursor-pointer
     `,
 
     buttonGroup: "flex items-center gap-3",
 
     NavbarLogo: `
-        h-30 w-auto
-        transition-all duration-300 hover:scale-110
-        cursor-pointer
+        h-16 w-16 object-contain
     `,
 
     hamburger: `
         md:hidden
         flex flex-col justify-center items-center gap-1.5
-        w-10 h-10
+        w-11 h-11 text-massa
         cursor-pointer
     `,
 
     hamburgerLine: `
         w-6 h-0.5
-        bg-white rounded-full
-        transition-all duration-300
+        bg-massa rounded-full
     `,
 
     mobileMenu: `
         md:hidden
         absolute top-20 left-0 w-full
-        bg-gradient-to-r from-red-900
-        border-t border-white/10
-        px-6 py-6
-        flex flex-col gap-5
-        shadow-xl shadow-orange/50
+        bg-forno-elevado
+        border-b border-borda-brasa
+        px-4 py-4
+        flex flex-col
+        shadow-flutuante
     `,
 
     mobileLink: `
-        text-orange text-lg font-medium
-        hover:text-orange-400
+        flex items-center min-h-12 w-full text-left
+        text-massa text-lg font-semibold
+        border-b border-borda-brasa/50
+        hover:text-brasa-forte
         transition-colors duration-200
+        cursor-pointer
+    `,
+
+    mobileLinkDestaque: `
+        flex items-center justify-center min-h-12 w-full mt-3
+        bg-brasa text-tinta rounded-xl text-base font-semibold
+        hover:bg-brasa-forte
         cursor-pointer
     `,
 }

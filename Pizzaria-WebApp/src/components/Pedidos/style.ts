@@ -3,7 +3,7 @@ export const OrderStyle = {
     section: `
         relative min-h-screen overflow-hidden
         flex items-center justify-center
-        bg-gradient-to-br from-red-950 to-black
+        bg-forno
         px-6 py-16
     `,
 
@@ -17,26 +17,26 @@ export const OrderStyle = {
     card: `
         relative z-10
         w-full max-w-lg max-h-[90vh] overflow-y-auto
-        bg-white/5 backdrop-blur-md
-        border border-white/10 rounded-2xl
+        bg-forno-elevado
+        border border-borda-brasa rounded-2xl
         p-8
-        shadow-2xl shadow-black/60
+
         animate-fade-up delay-1
     `,
 
     closeBtn: `
         absolute top-4 right-4
-        text-gray-500 hover:text-white text-lg
+        text-massa0 hover:text-massa text-lg
         transition-colors duration-200 cursor-pointer
     `,
 
     cartBtnGrid: `
         flex items-center justify-center
         w-10 h-10
-        bg-gradient-to-br from-orange-500 to-red-600
+        bg-brasa
         rounded-full
-        shadow-2xl shadow-orange-900/60
-        hover:scale-110
+
+
         transition-all duration-300
         cursor-pointer text-2xl
     `,
@@ -46,81 +46,81 @@ export const OrderStyle = {
         flex items-center justify-center
         w-5 h-5
         bg-white text-red-600
-        text-[11px] font-extrabold
+        text-sm font-extrabold
         rounded-full shadow-md
     `,
 
     label: `
-        text-orange-400 text-xs tracking-widest font-mono uppercase
-        mb-2 text-center drop-shadow-sm
+        text-brasa-forte text-sm
+        mb-2 text-center
         animate-fade-up delay-2
     `,
 
     title: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-orange-200
-        text-4xl font-extrabold uppercase tracking-wide
-        text-center mb-2 drop-shadow-lg
+        text-massa font-display
+        text-4xl font-extrabold
+        text-center mb-2
         animate-fade-up delay-3
     `,
 
     divider: `
         w-16 h-1
-        bg-orange-500 mx-auto mb-4 rounded-full
-        shadow-[0_0_8px_rgba(249,115,22,0.6)]
+        bg-brasa mx-auto mb-4 rounded-full
+
         animate-fade-up delay-4
     `,
 
     subtitle: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-orange-200
-        text-2xl font-extrabold uppercase tracking-wide
-        text-center mb-2 drop-shadow-lg
+        text-massa font-display
+        text-2xl font-extrabold
+        text-center mb-2
     `,
 
     form: "flex flex-col gap-5",
 
     inputGroup: "flex flex-col gap-1.5",
 
-    inputLabel: "text-gray-400 text-xs font-semibold tracking-widest uppercase",
+    inputLabel: "text-massa-suave text-sm font-semibold",
 
     input: `
         w-full
-        bg-white/5 border border-white/10 rounded-xl
+        bg-forno-elevado border border-borda-brasa rounded-xl
         px-4 py-3
-        text-white text-sm placeholder:text-gray-600
-        focus:outline-none focus:border-orange-500/70
-        focus:ring-2 focus:ring-orange-500/20
-        focus:bg-white/10
+        text-massa text-sm placeholder:text-massa-apagada
+        focus:outline-none focus:border-brasa
+        focus:ring-2 focus:ring-brasa/30
+        focus:bg-forno-alto
         transition-all duration-300
     `,
 
     inputReadOnly: `
         w-full
-        bg-white/5 border border-white/10 rounded-xl
+        bg-forno-elevado border border-borda-brasa rounded-xl
         px-4 py-3
-        text-orange-300 text-sm font-semibold
+        text-brasa-forte text-sm font-semibold
         cursor-not-allowed opacity-70
     `,
 
     button: `
         w-full mt-2 py-3
-        bg-gradient-to-r from-orange-500 to-red-600
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
-        hover:from-orange-400 hover:to-red-500
-        hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+        hover:bg-brasa-forte
+
+        active:translate-y-px cursor-pointer
     `,
 
     buttonCancelar: `
         w-full mt-2 py-3
-        bg-transparent border border-white/20
-        text-gray-300 text-sm font-bold tracking-widest uppercase
+        bg-transparent border border-borda-brasa
+        text-massa-suave text-sm font-bold
         rounded-xl
         transition-all duration-300
-        hover:border-orange-500/60 hover:text-white
-        hover:-translate-y-1 active:scale-95
+        hover:border-brasa hover:text-massa
+        active:translate-y-px
         cursor-pointer
     `,
 
@@ -130,26 +130,26 @@ export const OrderStyle = {
 
     buttonVoltarSmall: `
         py-1 px-3
-        bg-transparent border border-white/20
-        text-gray-400 text-xs font-bold tracking-widest uppercase
+        bg-transparent border border-borda-brasa
+        text-massa-suave text-sm font-bold
         rounded-lg
         transition-all duration-300
-        hover:border-orange-500/60 hover:text-white
+        hover:border-brasa hover:text-massa
         cursor-pointer whitespace-nowrap
     `,
 
     menuCard: `
         flex flex-col
         cursor-pointer
-        bg-white/5 border border-white/10 rounded-2xl overflow-hidden
+        bg-forno-elevado border border-borda-brasa rounded-2xl overflow-hidden
         w-44
         transition-all duration-200
-        hover:border-orange-500 hover:scale-105
+        hover:border-brasa
     `,
 
     menuCardBody: "p-[10px_12px] text-left",
-    menuCardName: "text-white text-[13px] font-semibold mb-1",
-    menuCardPrice: "text-orange-400 text-[13px] font-bold",
+    menuCardName: "text-massa text-sm font-semibold mb-1",
+    menuCardPrice: "text-brasa-forte text-sm font-bold",
 
     pageWrapper: `
         flex flex-col items-center
@@ -163,32 +163,32 @@ export const OrderStyle = {
         mt-6 mb-3
     `,
 
-    sectionLabel: "text-gray-400 text-[13px] uppercase tracking-[2px]",
+    sectionLabel: "text-massa-suave text-sm",
 
     cartBtnWrapper: "relative",
 
-    erroSpan: "text-red-500 text-[13px]",
+    erroSpan: "text-tomate text-sm",
 
-    itemVazio: "text-gray-500 text-[13px] italic",
+    itemVazio: "text-massa0 text-sm italic",
 
     avisoLogin: `
         flex items-center gap-3
-        bg-red-500/10 border border-red-500/30 rounded-xl
+        bg-tomate/10 border border-tomate/40 rounded-xl
         px-4 py-3 mb-2
-        text-red-300 text-sm
+        text-tomate text-sm
     `,
 
-    avisoLoginLink: "underline font-semibold hover:text-white transition-colors",
+    avisoLoginLink: "underline font-semibold hover:text-massa transition-colors",
 
     itemLinha: `
         flex justify-between items-center
-        text-orange-200 text-[14px]
-        py-[6px] border-b border-white/5
+        text-brasa-forte text-sm
+        py-[6px] border-b border-borda-brasa
     `,
 
-    itemPreco: "text-green-300 font-semibold",
+    itemPreco: "text-manjericao font-semibold",
 
-    itemRemover: "bg-transparent border-none text-red-500 cursor-pointer text-[16px]",
+    itemRemover: "bg-transparent border-none text-tomate cursor-pointer text-[16px]",
 
     itemActions: "flex items-center gap-[10px]",
 
@@ -196,53 +196,53 @@ export const OrderStyle = {
 
     qtyBtn: `
         w-6 h-6 flex items-center justify-center
-        bg-white/10 border border-white/20 rounded
-        text-white text-sm
-        hover:bg-orange-500/40 hover:border-orange-500
+        bg-forno-alto border border-borda-brasa rounded
+        text-massa text-sm
+        hover:bg-brasa/20 hover:border-brasa
         transition-colors duration-200 cursor-pointer
     `,
 
-    qtyNum: "text-white text-sm font-bold w-5 text-center",
+    qtyNum: "text-massa text-sm font-bold w-5 text-center",
 
     buttonVoltar: `
         mt-4 py-3 px-8
-        bg-gradient-to-r from-orange-500 to-red-600
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
-        hover:from-orange-400 hover:to-red-500
-        hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+        hover:bg-brasa-forte
+
+        active:translate-y-px cursor-pointer
     `,
      buttonOutline: `
         w-full mt-2 py-2 px-5
-        bg-transparent border border-white/20
-        text-gray-300 text-sm font-bold tracking-widest uppercase
+        bg-transparent border border-borda-brasa
+        text-massa-suave text-sm font-bold
         rounded-xl
         transition-all duration-300
-        hover:border-orange-500/60 hover:text-white
-        hover:-translate-y-1 active:scale-95
+        hover:border-brasa hover:text-massa
+        active:translate-y-px
         cursor-pointer
     `,
      buttonOutlineTodos: `
         w-full mt-2 py-2 px-5
         bg-transparent border
-        text-gray-300 text-sm font-bold tracking-widest uppercase
+        text-massa-suave text-sm font-bold
         rounded-xl
         transition-all duration-300
-        hover:border-orange-500/60 hover:text-white
-        hover:-translate-y-1 active:scale-95
+        hover:border-brasa hover:text-massa
+        active:translate-y-px
         cursor-pointer
     `,
 
     buttonOutlineActive: `
         w-full mt-2 py-2 px-5
-        bg-gradient-to-r from-orange-500 to-red-600
-        border border-orange-500
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        border border-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
         cursor-pointer
     `,
@@ -254,34 +254,34 @@ export const OrderConfirmationStyles = {
 
     emoji: "text-[48px]",
 
-    mensagem: "text-green-300 font-bold mt-2",
+    mensagem: "text-manjericao font-bold mt-2",
 
     lista: "flex flex-col gap-3",
 
-    infoBox: "bg-white/5 rounded-xl px-4 py-3",
+    infoBox: "bg-forno-elevado rounded-xl px-4 py-3",
 
-    infoLabel: "text-gray-400 text-[11px] uppercase tracking-[2px]",
+    infoLabel: "text-massa-suave text-sm",
 
-    infoNumero: "text-orange-400 font-bold text-[20px]",
+    infoNumero: "text-brasa-forte font-bold text-[20px]",
 
-    infoTexto: "text-white font-semibold",
+    infoTexto: "text-massa font-semibold",
 
-    infoItem: "text-orange-200 text-[14px]",
+    infoItem: "text-brasa-forte text-sm",
 
-    infoTotal: "text-white font-semibold",
+    infoTotal: "text-massa font-semibold",
 
     infoStatus: "text-yellow-400 font-semibold capitalize",
 
     buttonVoltar: `
         w-full mt-6 py-3
-        bg-gradient-to-r from-orange-500 to-red-600
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
-        hover:from-orange-400 hover:to-red-500
-        hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+        hover:bg-brasa-forte
+
+        active:translate-y-px cursor-pointer
     `,
 }
 
@@ -290,69 +290,69 @@ export const PaymentStyles = {
     modal: `
         relative z-10
         w-full max-w-lg
-        bg-white/5 backdrop-blur-md
-        border border-white/10 rounded-2xl
+        bg-forno-elevado
+        border border-borda-brasa rounded-2xl
         p-8
-        shadow-2xl shadow-black/60
+
     `,
 
     form: "flex flex-col gap-5",
 
     resumoBox: `
         w-full max-w-lg mb-4
-        bg-white/5 border border-white/10 rounded-xl
+        bg-forno-elevado border border-borda-brasa rounded-xl
         px-4 py-3
     `,
 
-    resumoLabel: "text-gray-400 text-[11px] uppercase tracking-[2px] mb-1",
-    resumoTotal: "text-orange-400 font-bold text-[22px]",
-    resumoItens: "text-orange-200 text-[13px] mt-1",
+    resumoLabel: "text-massa-suave text-sm mb-1",
+    resumoTotal: "text-brasa-forte font-bold text-[22px]",
+    resumoItens: "text-brasa-forte text-sm mt-1",
 
     separator: "flex items-center gap-3 my-2",
-    separatorLine: "flex-1 border-0 border-t border-white/10",
-    separatorText: "text-gray-500 text-[12px] whitespace-nowrap",
+    separatorLine: "flex-1 border-0 border-t border-borda-brasa",
+    separatorText: "text-massa0 text-sm whitespace-nowrap",
 
     creditCardForm: "flex flex-col gap-4",
 
     inputContainer: "flex flex-col gap-1.5",
 
-    inputLabel: "text-gray-400 text-xs font-semibold tracking-widest uppercase",
+    inputLabel: "text-massa-suave text-sm font-semibold",
 
     input: `
         w-full
-        bg-white/5 border border-white/10 rounded-xl
+        bg-forno-elevado border border-borda-brasa rounded-xl
         px-4 py-3
-        text-white text-sm placeholder:text-gray-600
-        focus:outline-none focus:border-orange-500/70
-        focus:ring-2 focus:ring-orange-500/20
-        focus:bg-white/10
+        text-massa text-sm placeholder:text-massa-apagada
+        focus:outline-none focus:border-brasa
+        focus:ring-2 focus:ring-brasa/30
+        focus:bg-forno-alto
         transition-all duration-300
     `,
 
     splitRow: "flex gap-3",
 
-    erroSpan: "text-red-500 text-[13px]",
+    erroSpan: "text-tomate text-sm",
 
     checkoutButton: `
         w-full mt-2 py-3
-        bg-gradient-to-r from-orange-500 to-red-600
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
-        hover:from-orange-400 hover:to-red-500
-        hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+        hover:bg-brasa-forte
+
+        active:translate-y-px cursor-pointer
         disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0
     `,
 
     cancelButton: `
         w-full mt-2 py-3
-        bg-white/5 border border-white/10
-        text-gray-300 text-sm font-bold tracking-widest uppercase
+        bg-forno-elevado border border-borda-brasa
+        text-massa-suave text-sm font-bold
         rounded-xl
         transition-all duration-300
-        hover:bg-white/10 hover:text-white
-        active:scale-95 cursor-pointer
+        hover:bg-forno-alto hover:text-massa
+        active:translate-y-px cursor-pointer
     `,
 }

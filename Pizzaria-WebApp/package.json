@@ -18,6 +18,8 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.2.1",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.2.0",

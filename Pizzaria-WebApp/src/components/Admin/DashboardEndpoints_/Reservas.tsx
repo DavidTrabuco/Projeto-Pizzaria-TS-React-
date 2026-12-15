@@ -79,17 +79,17 @@ export default function Reservas() {
 
                     <div className={S.list}>
                         {carregando && (
-                            <p className="text-sm text-gray-400 text-center py-8 animate-pulse">
+                            <p className="text-sm text-massa-suave text-center py-8">
                                 Carregando reservas...
                             </p>
                         )}
 
                         {!carregando && erroApi && (
                             <div className="text-center py-8 space-y-3">
-                                <p className="text-sm text-red-400">{erroApi}</p>
+                                <p className="text-sm text-tomate">{erroApi}</p>
                                 <button
                                     onClick={buscarReservas}
-                                    className="text-xs text-gray-400 border border-gray-700 px-4 py-2 rounded-xl hover:border-gray-500 transition-all cursor-pointer"
+                                    className="text-sm text-massa-suave border border-borda-brasa px-4 py-2 rounded-xl hover:border-gray-500 transition-all cursor-pointer"
                                 >
                                     Tentar novamente
                                 </button>
@@ -97,7 +97,7 @@ export default function Reservas() {
                         )}
 
                         {!carregando && !erroApi && reservasMes.length === 0 && (
-                            <p className="text-sm text-gray-500 text-center py-8">
+                            <p className="text-sm text-massa0 text-center py-8">
                                 Nenhuma reserva neste mês.
                             </p>
                         )}
@@ -146,7 +146,7 @@ export default function Reservas() {
                 <div className={S.modalOverlay} onClick={() => setMostrarDetalhes('')}>
                     <div className={S.modal} onClick={e => e.stopPropagation()}>
                         <h2 className={S.modalTitle}>Detalhes da Reserva</h2>
-                        <pre className="text-sm text-gray-300 whitespace-pre-wrap leading-6">
+                        <pre className="text-sm text-massa-suave whitespace-pre-wrap leading-6">
                             {mostrarDetalhes}
                         </pre>
                         <div className={S.modalActions}>

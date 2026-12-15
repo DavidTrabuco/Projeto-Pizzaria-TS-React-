@@ -34,10 +34,19 @@ export interface DadosPagamento {
 export function usePedidos() {
     const [nomeCliente, setNomeCliente] = useState('');
     const [itens, setItens] = useState<ItemPedido[]>(() => {
-        const salvo = localStorage.getItem('carrinho');
-        if (!salvo) return [];
-        const parsed = JSON.parse(salvo) as ItemPedido[];
-        return parsed.map(i => ({ ...i, quantidade: i.quantidade ?? 1 }));
+        try {
+            const salvo = localStorage.getItem('carrinho');
+            if (!salvo) return [];
+            const parsed = JSON.parse(salvo) as unknown;
+            if (!Array.isArray(parsed)) return [];
+            return (parsed as ItemPedido[])
+                .filter(i => i && typeof i.nome === 'string' && Number.isFinite(i.preco))
+                .map(i => ({ ...i, quantidade: Math.max(1, Math.floor(i.quantidade ?? 1)) }));
+        } catch {
+            // Carrinho salvo corrompido: começa vazio em vez de derrubar a tela.
+            localStorage.removeItem('carrinho');
+            return [];
+        }
     });
     const [erros, setErros] = useState<Record<string, string>>({});
     const [enviando, setEnviando] = useState(false);

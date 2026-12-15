@@ -1,35 +1,31 @@
 export const BannerStyles = {
 
     container: `
-        fixed bottom-10 left-1/2 -translate-x-1/2 z-50
-        w-[92%] max-w-3xl
-        flex items-center gap-4
-        bg-neutral-900/95 backdrop-blur-md
-        border border-orange-500/40 rounded-lg
+        fixed bottom-4 left-1/2 -translate-x-1/2 z-40
+        w-[calc(100%-2rem)] max-w-3xl
+        flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4
+        bg-forno-elevado
+        border border-borda-brasa rounded-2xl
         px-5 py-4
-        shadow-2xl shadow-black/60
+        shadow-flutuante
         animate-fade-up
     `,
 
-    iconWrapper: "flex-shrink-0 text-2xl",
+    icon: "shrink-0 text-brasa-forte hidden sm:block",
 
-    textWrapper: "flex-1 text-white text-sm leading-relaxed",
+    textWrapper: "flex-1 text-massa text-sm leading-relaxed",
 
-    title: `
-        text-orange-400 font-semibold uppercase tracking-wider
-        text-xs mb-1
-    `,
+    title: "text-massa font-semibold text-sm mb-0.5",
 
-    message: "text-neutral-200",
+    message: "text-massa-suave",
 
     closeButton: `
-        flex-shrink-0
-        px-4 py-2
-        bg-orange-500 text-white
-        text-xs font-bold tracking-widest uppercase
-        rounded-sm
-        transition-all duration-300
-        hover:bg-orange-400 active:scale-95
+        shrink-0 h-11 px-5
+        bg-brasa text-tinta
+        text-sm font-semibold
+        rounded-xl
+        transition-colors duration-200
+        hover:bg-brasa-forte active:translate-y-px
         cursor-pointer
     `,
 }

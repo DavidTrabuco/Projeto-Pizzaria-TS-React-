@@ -80,7 +80,7 @@ export default function Cadastro() {
                                 <button
                                     type="button"
                                     onClick={() => setMostrarConfirm(!mostrarConfirm)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-orange-400 transition-colors duration-200"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-massa-suave hover:text-brasa-forte transition-colors duration-200"
                                 >
                                     {mostrarConfirm ? "🙈" : "👁️"}
                                 </button>

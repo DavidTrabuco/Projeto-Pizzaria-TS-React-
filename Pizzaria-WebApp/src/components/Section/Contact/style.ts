@@ -11,12 +11,12 @@ export const ContactStyles = {
     `,
 
     title: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-orange-200
+        text-massa font-display
         text-4xl font-bold mb-3
-        drop-shadow-lg
+
     `,
 
-    subtitle: "text-gray-50 text-sm leading-relaxed",
+    subtitle: "text-massa text-sm leading-relaxed",
 
     grid: `
         grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
@@ -28,20 +28,20 @@ export const ContactStyles = {
         flex flex-col gap-1
         border border-gray-200/20 rounded-xl
         p-6
-        bg-white/5 backdrop-blur-sm
+        bg-forno-elevado backdrop-blur-sm
         transition-all duration-300
-        hover:-translate-y-2
-        hover:shadow-xl hover:shadow-red-900/50
-        hover:border-orange-400/50
+
+
+        hover:border-brasa/50
     `,
 
-    cardLabel: "text-gray-50 text-xs font-bold tracking-widest uppercase drop-shadow-sm",
-    cardInfo: "text-gray-50 text-sm font-medium",
-    cardHours: "text-gray-50 text-xs",
+    cardLabel: "text-massa text-sm font-bold",
+    cardInfo: "text-massa text-sm font-medium",
+    cardHours: "text-massa text-sm",
 
     cardLink: `
-        text-orange-400 text-sm font-semibold mt-2 w-fit
-        hover:underline hover:text-orange-300
+        text-brasa-forte text-sm font-semibold mt-2 w-fit
+        hover:underline hover:text-brasa-forte
         transition-colors duration-200
     `,
 
@@ -58,12 +58,12 @@ export const ContactStyles = {
         flex items-center gap-2
         border border-gray-50/50 rounded-full
         px-5 py-2
-        text-sm font-medium text-gray-50
+        text-sm font-medium text-massa
         transition-all duration-300
         hover:border-[#f5c518] hover:bg-yellow-500/10
-        hover:shadow-md hover:shadow-yellow-500/20 hover:-translate-y-1
-        active:scale-95
+
+        active:translate-y-px
     `,
 
-    footer: "text-center text-gray-400 text-sm flex flex-col gap-1",
+    footer: "text-center text-massa-suave text-sm flex flex-col gap-1",
 }

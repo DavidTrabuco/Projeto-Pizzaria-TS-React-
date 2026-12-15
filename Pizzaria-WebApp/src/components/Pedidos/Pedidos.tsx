@@ -73,7 +73,7 @@ export default function Pedidos() {
                     </button>
                 </div>
 
-                
+
                 <div className={S.menuGrid}>
                     {pratosFiltrados.map((prato) => (
                         <button
@@ -91,10 +91,10 @@ export default function Pedidos() {
                     ))}
                 </div>
 
-                
+
             </div>
 
-           
+
 
             <Carrinho
                 isOpen={carrinhoAberto}

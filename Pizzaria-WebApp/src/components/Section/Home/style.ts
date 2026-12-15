@@ -3,66 +3,64 @@ import RestaurantHome from "../../../share/Photo/RestaurantHome.jpg";
 export const HomeStyles = {
 
     section: `
-        relative w-full h-screen
-        flex items-center justify-center
+        relative w-full min-h-svh
+        flex items-end
         overflow-hidden
     `,
 
     sectionBackground: {
-        backgroundImage: `linear-gradient(rgba(20,3,3,0.65), rgba(10,2,2,0.75)), url(${RestaurantHome})`,
+        backgroundImage: `linear-gradient(to top, rgba(20,12,9,0.96) 0%, rgba(20,12,9,0.7) 45%, rgba(20,12,9,0.45) 100%), url(${RestaurantHome})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
     },
 
-    overlay: `
-        absolute inset-0
-        [background:radial-gradient(ellipse_at_50%_60%,rgba(180,60,0,0.18)_0%,transparent_65%)]
-    `,
-
     content: `
         relative z-10
-        flex flex-col items-center justify-center text-center
-        gap-6 px-4
-        animate-fade-in
-    `,
-
-    subtitle: `
-        text-orange-400 text-xs font-semibold tracking-[0.3em] uppercase
-        drop-shadow-md
-        animate-fade-up delay-1
+        w-full max-w-6xl mx-auto
+        px-6 lg:px-8 pb-24 pt-40 lg:pb-32
+        flex flex-col items-start gap-6
     `,
 
     title: `
-        text-white text-5xl lg:text-7xl font-extrabold uppercase
-        tracking-tight leading-none
-        drop-shadow-2xl
+        font-display text-massa
+        text-[clamp(2.75rem,8vw,5.5rem)] leading-none tracking-tight
+        max-w-3xl
+        animate-fade-up delay-1
+    `,
+
+    lead: `
+        text-massa-suave text-lg max-w-xl
         animate-fade-up delay-2
     `,
 
     buttonGroup: `
-        flex flex-row gap-4 mt-4
+        flex flex-col sm:flex-row gap-3 mt-2 w-full sm:w-auto
         animate-fade-up delay-3
     `,
 
-    buttonBookTable: `
-        px-7 py-3
-        bg-orange-500 text-white
-        text-xs font-bold tracking-widest uppercase
-        rounded-sm
-        transition-all duration-300
-        hover:bg-orange-400 hover:scale-105 hover:-translate-y-1
-        hover:shadow-lg hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+    buttonOrder: `
+        inline-flex items-center justify-center
+        h-12 px-7
+        bg-brasa text-tinta font-semibold text-base
+        rounded-xl
+        transition-colors duration-200
+        hover:bg-brasa-forte
+        active:translate-y-px
     `,
 
     buttonOpenMenu: `
-        px-7 py-3
-        bg-transparent border border-white/50
-        text-white text-xs font-bold tracking-widest uppercase
-        rounded-sm
-        transition-all duration-300
-        hover:bg-white/10 hover:border-white hover:-translate-y-1
-        active:scale-95 cursor-pointer
+        inline-flex items-center justify-center
+        h-12 px-7
+        border border-massa-apagada text-massa font-semibold text-base
+        rounded-xl
+        transition-colors duration-200
+        hover:border-brasa hover:text-brasa-forte
+        active:translate-y-px
+    `,
+
+    meta: `
+        text-massa-apagada text-sm
+        animate-fade-up delay-4
     `,
 }

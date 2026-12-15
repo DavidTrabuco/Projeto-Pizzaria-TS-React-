@@ -66,7 +66,7 @@ export default function SenhaScreen() {
                             {carregando ? 'Aguarde...' : 'Redefinir Senha'}
                         </button>
 
-                        <button className={SenhaStyles.buttonOutline} type="button"> 
+                        <button className={SenhaStyles.buttonOutline} type="button">
                             <NavLink to="/login">Voltar para Login</NavLink>
                             </button>
                     </form>

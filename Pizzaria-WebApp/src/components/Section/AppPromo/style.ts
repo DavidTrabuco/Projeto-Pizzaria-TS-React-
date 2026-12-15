@@ -14,14 +14,14 @@ export const AppPromotionStyles = {
     `,
 
     badge: `
-        text-[#f5c518] text-xs tracking-widest font-mono uppercase
-        mb-4 animate-pulse drop-shadow-md
+        text-[#f5c518] text-sm
+        mb-4
     `,
 
     title: `
         text-transparent bg-clip-text bg-gradient-to-r from-white to-yellow-200
         text-4xl lg:text-5xl font-bold leading-tight
-        mb-5 drop-shadow-lg
+        mb-5
     `,
 
     description: "text-[#a0a0a0] text-sm leading-relaxed mb-6",
@@ -31,10 +31,10 @@ export const AppPromotionStyles = {
     listItem: `
         flex items-center gap-2
         text-[#cccccc] text-sm
-        transition-colors duration-200 hover:text-white
+        transition-colors duration-200 hover:text-massa
     `,
 
-    listIcon: "text-[#f5c518] drop-shadow-sm",
+    listIcon: "text-[#f5c518]",
 
     cta: "text-[#a0a0a0] text-sm mb-5",
 
@@ -44,11 +44,11 @@ export const AppPromotionStyles = {
         flex items-center gap-3
         bg-[#111111] border border-[#333333]
         px-5 py-3 rounded-xl
-        text-white
+        text-massa
         transition-all duration-300
         hover:border-[#f5c518] hover:bg-[#1a1a1a]
-        hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/20
-        active:scale-95
+
+        active:translate-y-px
     `,
 
     btnLabel: "flex flex-col leading-none",
@@ -66,6 +66,6 @@ export const AppPromotionStyles = {
         ring-1 ring-white/10
         shadow-2xl
         transition-all duration-500
-        hover:scale-105 hover:shadow-[0_0_40px_rgba(245,197,24,0.2)]
+
     `,
 }

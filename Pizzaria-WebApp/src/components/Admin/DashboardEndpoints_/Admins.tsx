@@ -43,15 +43,15 @@ export default function Admins() {
                 </button>
             </div>
 
-            {erro && <p className="text-red-400 text-sm">{erro}</p>}
+            {erro && <p className="text-tomate text-sm">{erro}</p>}
 
             <div className={AdminDashboardStyles.usersList}>
                 {carregando && (
-                    <p className="text-gray-500 text-sm">Carregando...</p>
+                    <p className="text-massa0 text-sm">Carregando...</p>
                 )}
 
                 {!carregando && admins.length === 0 && !erro && (
-                    <p className="text-gray-500 text-sm">Nenhum administrador encontrado.</p>
+                    <p className="text-massa0 text-sm">Nenhum administrador encontrado.</p>
                 )}
 
                 {admins.map((admin) => (
@@ -64,7 +64,7 @@ export default function Admins() {
                             <div className={AdminDashboardStyles.userInfo}>
                                 <p className={AdminDashboardStyles.userName}>{admin.email}</p>
                                 {admin.email === emailLogado && (
-                                    <p className="text-xs text-orange-400 mt-0.5">você</p>
+                                    <p className="text-sm text-brasa-forte mt-0.5">você</p>
                                 )}
                             </div>
 
@@ -93,7 +93,7 @@ export default function Admins() {
                             <div className={AdminDashboardStyles.editSection}>
                                 <h2 className={AdminDashboardStyles.inviteTitle}>Alterar senha</h2>
                                 {sucessoEditar ? (
-                                    <p className="text-green-400 text-sm">{sucessoEditar}</p>
+                                    <p className="text-manjericao text-sm">{sucessoEditar}</p>
                                 ) : (
                                     <div className={AdminDashboardStyles.inviteForm}>
                                         <input

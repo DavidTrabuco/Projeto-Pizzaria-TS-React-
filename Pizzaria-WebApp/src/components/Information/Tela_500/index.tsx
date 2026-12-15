@@ -8,7 +8,7 @@ export default function Tela500() {
 
             <div className={Tela500Styles.grid}>
 
-                <div className={Tela500Styles.card}> 
+                <div className={Tela500Styles.card}>
 
 
                   <h1 className={Tela500Styles.title}>ERRO 500 ! </h1>

@@ -3,59 +3,59 @@ export const FAQStyle = {
     fab: `
         fixed bottom-6 right-6 z-50
         w-14 h-14
-        bg-gradient-to-br from-orange-500 to-red-600
-        text-white text-2xl font-bold
-        rounded-full shadow-xl shadow-orange-900/50
+        bg-brasa
+        text-tinta text-2xl font-bold
+        rounded-full
         flex items-center justify-center
         cursor-pointer
         transition-all duration-300
-        hover:scale-110 hover:shadow-orange-500/60
-        active:scale-95
+
+        active:translate-y-px
     `,
 
     painel: `
         fixed bottom-24 right-6 z-50
         w-80 max-h-[70vh]
-        bg-zinc-900 border border-white/10
-        rounded-2xl shadow-2xl shadow-black/60
+        bg-zinc-900 border border-borda-brasa
+        rounded-2xl
         overflow-y-auto
         flex flex-col
     `,
 
     painelHeader: `
         px-5 py-4
-        border-b border-white/10
+        border-b border-borda-brasa
         flex justify-between items-center
     `,
 
     painelTitulo: `
-        text-white font-bold text-[15px] tracking-wide
+        text-massa font-bold text-[15px]
     `,
 
     painelFechar: `
-        text-gray-400 hover:text-white text-lg
+        text-massa-suave hover:text-massa text-lg
         cursor-pointer transition-colors duration-200
     `,
 
     item: `
         w-full text-left text-inherit bg-transparent
-        border-b border-white/5
+        border-b border-borda-brasa
         px-5 py-3
         cursor-pointer
         transition-colors duration-200
-        hover:bg-white/5
+        hover:bg-forno-elevado
     `,
 
     pergunta: `
-        text-gray-200 text-[13px] font-semibold
+        text-massa text-sm font-semibold
         flex justify-between items-center gap-2
     `,
 
     seta: `
-        text-orange-400 text-[11px] transition-transform duration-200
+        text-brasa-forte text-sm transition-transform duration-200
     `,
 
     resposta: `
-        text-gray-400 text-[13px] mt-2 leading-relaxed
+        text-massa-suave text-sm mt-2 leading-relaxed
     `,
 };

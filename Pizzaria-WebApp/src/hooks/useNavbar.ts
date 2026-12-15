@@ -11,8 +11,18 @@ export default function useNavbar() {
     useEffect(() => {
         const token = localStorage.getItem('token_usuario');
         if (token) {
-            const payload = JSON.parse(decodeURIComponent(escape(atob(token.split('.')[1])))) as { nome: string };
-            setNomeUsuario(payload.nome.split(' ')[0]);
+            try {
+                const payload = JSON.parse(decodeURIComponent(escape(atob(token.split('.')[1])))) as { nome?: string };
+                const primeiroNome = payload.nome?.trim().split(' ')[0];
+                if (primeiroNome) {
+                    setNomeUsuario(primeiroNome);
+                } else {
+                    localStorage.removeItem('token_usuario');
+                }
+            } catch {
+                // Token malformado: descarta e segue como visitante em vez de quebrar a página.
+                localStorage.removeItem('token_usuario');
+            }
         }
     }, []);
 

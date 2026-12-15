@@ -11,8 +11,8 @@ interface PedidoStore {
 export const usePedidoStore = create<PedidoStore>()(
     persist(
         (set) => ({
-            pedidoConfirmado: null,//Aqui guarda o valor 
-            setPedidoConfirmado: (pedido) => set({ pedidoConfirmado: pedido }), //Aqui faz a função pra salvar 
+            pedidoConfirmado: null,//Aqui guarda o valor
+            setPedidoConfirmado: (pedido) => set({ pedidoConfirmado: pedido }), //Aqui faz a função pra salvar
             limparPedido: () => set({ pedidoConfirmado: null }),// Aqui faz a função para limpar o pedido
         }),
         { name: 'pedido-confirmado' }

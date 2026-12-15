@@ -62,7 +62,7 @@ export default function Login({ isOpen, onClose }: LoginProps) {
                         </NavLink>
                         <NavLink to="/esqueciSenha" className={LoginStyle.anchor} onClick={onClose}>
                             Esqueceu sua senha?
-                        </NavLink>  
+                        </NavLink>
                     </div>
 
                     <button className={LoginStyle.button} type="submit" disabled={carregando}>

@@ -76,7 +76,7 @@ export default function Pedidos() {
                 </div>
             </div>
 
-            {erro && <p className="text-red-400 text-sm">{erro}</p>}
+            {erro && <p className="text-tomate text-sm">{erro}</p>}
 
             <div className={Pedido.tableWrapper}>
                 <table className={Pedido.table}>

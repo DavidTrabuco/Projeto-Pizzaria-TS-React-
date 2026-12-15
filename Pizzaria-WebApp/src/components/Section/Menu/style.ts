@@ -12,19 +12,19 @@ export const MenuStyles = {
     `,
 
     label: `
-        text-[#c8822a] text-xs tracking-widest font-mono uppercase
-        border-b-2 border-[#c8822a] pb-1 mb-4 inline-block
-        drop-shadow-sm hover:brightness-125
+        text-brasa text-sm
+         pb-1 mb-4 inline-block
+        hover:brightness-125
         transition-all duration-200
     `,
 
     title: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-orange-200
+        text-massa font-display
         text-3xl font-bold mb-4
-        drop-shadow-lg
+
     `,
 
-    description: "text-[#8a9e94] text-sm leading-relaxed",
+    description: "text-massa-suave text-sm leading-relaxed",
 
     grid: `
         grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3
@@ -34,11 +34,11 @@ export const MenuStyles = {
     `,
 
     card: `
-        bg-[#111e17] rounded-lg sm:rounded-xl overflow-hidden
+        bg-forno-elevado border border-borda-brasa rounded-lg sm:rounded-xl overflow-hidden
         transition-all duration-300
-        hover:-translate-y-2
-        hover:shadow-[0_8px_30px_rgba(200,130,42,0.25)]
-        hover:border hover:border-orange-500/30
+
+
+        hover:border hover:border-brasa
         group
     `,
 
@@ -47,34 +47,34 @@ export const MenuStyles = {
     cardImage: `
         w-full h-full object-cover brightness-90
         transition-all duration-500
-        group-hover:scale-105 group-hover:brightness-110
+        group-hover:brightness-110
     `,
 
     cardBody: "p-3 sm:p-5",
 
     cardName: `
-        text-white text-sm sm:text-lg font-semibold mb-1
+        text-massa text-sm sm:text-lg font-semibold mb-1
         transition-colors duration-300
-        group-hover:text-orange-300
+        group-hover:text-brasa-forte
     `,
 
-    cardMeta: "text-[#8a9e94] text-xs mb-2 sm:mb-4 hidden sm:block",
+    cardMeta: "text-massa-suave text-sm mb-2 sm:mb-4 hidden sm:block",
 
     pricing: "flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5",
 
     price: `
-        text-[#c8822a] text-sm sm:text-lg font-bold drop-shadow-sm
+        text-brasa text-sm sm:text-lg font-bold
         transition-colors duration-300
-        group-hover:text-orange-400
+        group-hover:text-brasa-forte
     `,
 
-    oldPrice: "text-[#6b7f74] text-xs sm:text-sm line-through hidden sm:inline",
+    oldPrice: "text-massa-apagada text-sm sm:text-sm line-through hidden sm:inline",
 
     button: `
-        bg-[#c8822a] hover:bg-[#e09a38]
-        hover:-translate-y-0.5 hover:shadow-lg hover:shadow-orange-500/40
-        active:scale-95
-        text-white text-xs sm:text-sm font-semibold
+        bg-brasa hover:bg-brasa-forte
+
+        active:translate-y-px
+        text-tinta text-sm sm:text-sm font-semibold
         px-3 sm:px-6 py-1.5 sm:py-2 rounded
         w-full sm:w-auto
         transition-all duration-300
@@ -82,12 +82,12 @@ export const MenuStyles = {
 
     buttonLogin: `
         block rounded-full
-        bg-transparent border border-white/40
+        bg-transparent border border-borda-brasa
         px-6 py-2.5
-        text-sm font-semibold text-white
+        text-sm font-semibold text-massa
         transition-all duration-300
-        hover:border-orange-400 hover:text-orange-400
-        hover:scale-105 hover:-translate-y-1
+        hover:border-brasa hover:text-brasa-forte
+
         cursor-pointer mt-4 mx-auto
     `,
 }

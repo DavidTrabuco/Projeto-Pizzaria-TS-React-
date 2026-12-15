@@ -13,8 +13,8 @@ export default function Menu() {
                     <span className={MenuStyles.label}>MENU</span>
                     <h2 className={MenuStyles.title}>Explore Our Foods</h2>
                     <p className={MenuStyles.description}>
-                        Na Pizzaria-Trabuco, nós transformamos água, farinha e paixão na verdadeira experiência da pizza artesanal. 
-                        Nosso compromisso é levar até a sua mesa um produto feito com ingredientes selecionados, frescas e de 
+                        Na Pizzaria-Trabuco, nós transformamos água, farinha e paixão na verdadeira experiência da pizza artesanal.
+                        Nosso compromisso é levar até a sua mesa um produto feito com ingredientes selecionados, frescas e de
                         altíssima qualidade.
                     </p>
                     <NavLink to='/Order'>

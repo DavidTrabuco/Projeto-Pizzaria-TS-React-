@@ -46,7 +46,7 @@ export default function Dashboard() {
                     placeholder="Buscar por cliente..."
                     value={nomePedido}
                     onChange={(e) => setNomePedido(e.target.value)}
-                    className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 text-xs text-gray-300 placeholder:text-gray-500 outline-none focus:border-orange-500"
+                    className="bg-forno-elevado border border-borda-brasa rounded-lg px-3 py-1.5 text-sm text-massa-suave placeholder:text-massa0 outline-none focus:border-brasa"
                 />
             </div>
             <div className={DashboardStyle.tableWrapper}>

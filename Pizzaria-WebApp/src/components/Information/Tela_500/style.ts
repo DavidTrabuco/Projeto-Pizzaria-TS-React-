@@ -9,7 +9,7 @@ export const Tela500Styles = {
     card: `
         bg-gradient-to-bl from-gray-850 to-black
         p-10 rounded-2xl
-        shadow-lg shadow-black/60
+
         text-center
         animate-fade-in
     `,
@@ -18,12 +18,12 @@ export const Tela500Styles = {
 
     message: "text-xl mb-6",
 
-    subtitle: "text-lg text-gray-300 font-bold",
+    subtitle: "text-lg text-massa-suave font-bold",
 
     button: `
         mt-6 px-6 py-3
         bg-gradient-to-r from-blue-600 to-blue-500
-        text-white font-semibold rounded-lg
+        text-massa font-semibold rounded-lg
         shadow-md
         transition-colors duration-300
         hover:from-blue-500 hover:to-blue-400

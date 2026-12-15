@@ -7,7 +7,7 @@ export interface DadosPagamento {
 
 export default function usePagamento(
     onConfirmar: (dados: DadosPagamento) => void,
-    
+
 ) {
     const [cardHolder, setCardHolder] = useState('');
     const [cardNumber, setCardNumber] = useState('');
@@ -62,10 +62,10 @@ export default function usePagamento(
             metodo: 'cartao_credito',
             titular: cardHolder,
         });
-        
+
     }
 
-    
+
 
     return {
         cardHolder,

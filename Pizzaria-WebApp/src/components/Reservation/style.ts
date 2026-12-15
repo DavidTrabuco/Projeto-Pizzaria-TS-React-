@@ -10,87 +10,87 @@ export const ReservationStyle = {
     card: `
         relative z-10
         w-full max-w-lg
-        bg-white/5 backdrop-blur-md
-        border border-white/10 rounded-2xl
+        bg-forno-elevado
+        border border-borda-brasa rounded-2xl
         p-8
-        shadow-2xl shadow-black/60
+
         animate-fade-up delay-1
     `,
 
     label: `
-        text-orange-400 text-xs tracking-widest font-mono uppercase
+        text-brasa-forte text-sm
         mb-2 text-center
-        drop-shadow-sm
+
         animate-fade-up delay-2
     `,
 
     title: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-orange-200
-        text-4xl font-extrabold uppercase tracking-wide
+        text-massa font-display
+        text-4xl font-extrabold
         text-center mb-2
-        drop-shadow-lg
+
         animate-fade-up delay-3
     `,
 
     divider: `
         w-16 h-1
-        bg-orange-500 mx-auto mb-4 rounded-full
-        shadow-[0_0_8px_rgba(249,115,22,0.6)]
+        bg-brasa mx-auto mb-4 rounded-full
+
         animate-fade-up delay-4
     `,
 
-    subtitle: "text-gray-400 text-sm text-center mb-8 leading-relaxed",
+    subtitle: "text-massa-suave text-sm text-center mb-8 leading-relaxed",
 
-    sucess: "text-green-500 text-sm text-center mb-4",
+    sucess: "text-manjericao text-sm text-center mb-4",
 
     form: "flex flex-col gap-5",
 
     inputGroup: "flex flex-col gap-1.5",
 
-    inputLabel: "text-gray-400 text-xs font-semibold tracking-widest uppercase",
+    inputLabel: "text-massa-suave text-sm font-semibold",
 
     input: `
         w-full
-        bg-white/5 border border-white/10 rounded-xl
+        bg-forno-elevado border border-borda-brasa rounded-xl
         px-4 py-3
-        text-white text-sm placeholder:text-gray-600
-        focus:outline-none focus:border-orange-500/70
-        focus:ring-2 focus:ring-orange-500/20
-        focus:bg-white/10
+        text-massa text-sm placeholder:text-massa-apagada
+        focus:outline-none focus:border-brasa
+        focus:ring-2 focus:ring-brasa/30
+        focus:bg-forno-alto
         transition-all duration-300
     `,
 
     button: `
         w-full mt-2 py-3
-        bg-gradient-to-r from-orange-500 to-red-600
-        text-white text-sm font-bold tracking-widest uppercase
+        bg-brasa
+        text-tinta text-sm font-bold
         rounded-xl
-        shadow-lg shadow-orange-900/40
+
         transition-all duration-300
-        hover:from-orange-400 hover:to-red-500
-        hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/40
-        active:scale-95 cursor-pointer
+        hover:bg-brasa-forte
+
+        active:translate-y-px cursor-pointer
     `,
 
     buttonOutline: `
         w-full mt-2 py-3
-        bg-transparent border border-white/20
-        text-gray-300 text-sm font-bold tracking-widest uppercase
+        bg-transparent border border-borda-brasa
+        text-massa-suave text-sm font-bold
         rounded-xl
         transition-all duration-300
-        hover:border-orange-500/60 hover:text-white
-        hover:-translate-y-1 active:scale-95
+        hover:border-brasa hover:text-massa
+        active:translate-y-px
         cursor-pointer
     `,
 
-    erro: "text-red-500 text-xl text-center mt-2",
+    erro: "text-tomate text-xl text-center mt-2",
 
     avisoLogin: `
         flex items-center gap-3
-        bg-red-500/10 border border-red-500/30 rounded-xl
+        bg-tomate/10 border border-tomate/40 rounded-xl
         px-4 py-3 mb-2
-        text-red-300 text-sm
+        text-tomate text-sm
     `,
 
-    avisoLoginLink: "underline font-semibold hover:text-white transition-colors",
+    avisoLoginLink: "underline font-semibold hover:text-massa transition-colors",
 }

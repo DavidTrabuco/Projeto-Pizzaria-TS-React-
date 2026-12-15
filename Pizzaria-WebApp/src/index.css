@@ -1,13 +1,37 @@
+@import "@fontsource/young-serif";
+@import "@fontsource-variable/figtree";
 @import "tailwindcss";
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+/* Tokens do design system (ver DESIGN.md) */
+@theme {
+  --font-display: "Young Serif", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #141414;
+  --color-forno: #140c09;
+  --color-forno-elevado: #1e1310;
+  --color-forno-alto: #2a1b16;
+  --color-borda-brasa: #4a3128;
+  --color-massa: #f6ead9;
+  --color-massa-suave: #cdbcaa;
+  --color-massa-apagada: #a8957f;
+  --color-brasa: #ff7a1a;
+  --color-brasa-forte: #ff9340;
+  --color-brasa-funda: #c2410c;
+  --color-tinta: #1a0d08;
+  --color-tomate: #ff7b66;
+  --color-manjericao: #9ccf86;
+
+  --shadow-flutuante: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --ease-forno: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--color-massa);
+  background-color: var(--color-forno);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,37 +39,61 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a{
-  font-weight: 700;
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
 }
+
+p { text-wrap: pretty; }
+
+a { font-weight: 600; }
 
 body {
   margin: 0;
   min-height: 100vh;
 }
-html{scroll-behavior: smooth;}
+html { scroll-behavior: smooth; }
 
-/* scrollbar global */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #1a1a1a;
-}
-::-webkit-scrollbar-thumb {
-  background: #0b1c38;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #0e2e55;
+::selection {
+  background: var(--color-brasa);
+  color: var(--color-tinta);
 }
 
+/* Foco visível e consistente em todo o site */
+:focus-visible {
+  outline: 2px solid var(--color-massa);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button, [role="button"], a { touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+
+/* Barra de rolagem */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-forno); }
+::-webkit-scrollbar-thumb { background: var(--color-borda-brasa); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-massa-apagada); }
+
+/* Entrada: um único movimento orquestrado */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up { animation: fadeUp 0.7s ease forwards; }
-.delay-1 { animation-delay: 0.1s; }
-.delay-2 { animation-delay: 0.2s; }
-.delay-3 { animation-delay: 0.35s; }
-.delay-4 { animation-delay: 0.5s; }
+.animate-fade-up {
+  animation: fadeUp 0.6s var(--ease-forno) both;
+}
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up { animation: fadeIn 0.2s linear both; transform: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

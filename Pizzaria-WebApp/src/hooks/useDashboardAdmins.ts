@@ -146,7 +146,7 @@ export default function useDashboardAdmins() {
         if (!validarEdicao(senhaAtual, novaSenha)) return
 
 
-        
+
         try {
             const token = localStorage.getItem("token_admin")
             const res = await fetch(`${import.meta.env.VITE_API_URL}/admin/editar`, {
@@ -180,7 +180,7 @@ export default function useDashboardAdmins() {
         carregando,
         erro,
         emailLogado,
-        
+
         emailConvite,
         setEmailConvite,
         senhaConvite,
@@ -189,7 +189,7 @@ export default function useDashboardAdmins() {
         mostrarFormConvite,
         setMostrarFormConvite,
         handleConvidar,
-        
+
         editandoId,
         senhaAtual,
         setSenhaAtual,

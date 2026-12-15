@@ -1,5 +1,5 @@
 export const SenhaStyles ={
-section: "relative min-h-screen bg-gradient-to-bl from-red-950 to-black flex items-center justify-center px-6 py-16 overflow-hidden",
+section: "relative min-h-screen bg-forno flex items-center justify-center px-6 py-16 overflow-hidden",
 
     card: "relative z-10 w-full max-w-lg bg-forno-elevado border border-borda-brasa rounded-2xl p-8 animate-fade-up delay-1",
 

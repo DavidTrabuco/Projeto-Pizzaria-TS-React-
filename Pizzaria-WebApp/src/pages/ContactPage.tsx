@@ -6,7 +6,9 @@ export default function ContactPage() {
     return (
         <>
             <Header />
-            <Contact />
+            <main id="conteudo">
+                <Contact />
+            </main>
             <Footer />
         </>
     )

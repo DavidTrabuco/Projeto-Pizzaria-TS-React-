@@ -44,7 +44,8 @@ export const CadastroStyle = {
     sucess: "text-manjericao text-sm text-center mb-4",
 
     mostrarSenhaBtn: `
-        absolute right-3 top-1/2 -translate-y-1/2
+        absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11
+        flex items-center justify-center cursor-pointer
         text-massa-suave hover:text-brasa-forte
         transition-colors duration-200
     `,

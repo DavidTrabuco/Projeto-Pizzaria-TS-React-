@@ -11,13 +11,13 @@ export const OrderStyle = {
         fixed inset-0 z-50
         flex items-center justify-center
         px-6 py-10
-        backdrop-blur-sm bg-black/50
+        backdrop-blur-sm bg-forno/70
     `,
 
     card: `
         relative z-10
         w-full max-w-lg max-h-[90vh] overflow-y-auto
-        bg-forno-elevado
+        bg-forno-elevado shadow-flutuante
         border border-borda-brasa rounded-2xl
         p-8
 
@@ -25,27 +25,27 @@ export const OrderStyle = {
     `,
 
     closeBtn: `
-        absolute top-4 right-4
-        text-massa0 hover:text-massa text-lg
+        absolute top-2 right-2 w-11 h-11 flex items-center justify-center
+        text-massa-suave hover:text-massa
         transition-colors duration-200 cursor-pointer
     `,
 
     cartBtnGrid: `
         flex items-center justify-center
-        w-10 h-10
-        bg-brasa
+        w-11 h-11
+        bg-brasa text-tinta
         rounded-full
 
 
         transition-all duration-300
-        cursor-pointer text-2xl
+        cursor-pointer
     `,
 
     cartBadge: `
         absolute -top-1 -right-1
         flex items-center justify-center
         w-5 h-5
-        bg-white text-red-600
+        bg-massa text-tinta
         text-sm font-extrabold
         rounded-full shadow-md
     `,
@@ -93,6 +93,8 @@ export const OrderStyle = {
         transition-all duration-300
     `,
 
+    totalValor: "text-brasa-forte text-2xl font-bold tabular m-0",
+
     inputReadOnly: `
         w-full
         bg-forno-elevado border border-borda-brasa rounded-xl
@@ -124,15 +126,15 @@ export const OrderStyle = {
         cursor-pointer
     `,
 
-    menuGrid: "flex flex-wrap justify-center gap-3 w-full mb-8",
+    menuGrid: "grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mb-8",
 
-    buttonGrid: "flex flex-row items-center gap-4 mb-4 w-full",
+    buttonGrid: "flex flex-row items-center gap-2 mb-4 w-full overflow-x-auto pb-2",
 
     buttonVoltarSmall: `
-        py-1 px-3
+        inline-flex items-center gap-1.5 h-11 px-3
         bg-transparent border border-borda-brasa
-        text-massa-suave text-sm font-bold
-        rounded-lg
+        text-massa-suave text-sm font-semibold
+        rounded-xl
         transition-all duration-300
         hover:border-brasa hover:text-massa
         cursor-pointer whitespace-nowrap
@@ -142,13 +144,13 @@ export const OrderStyle = {
         flex flex-col
         cursor-pointer
         bg-forno-elevado border border-borda-brasa rounded-2xl overflow-hidden
-        w-44
+        w-full
         transition-all duration-200
         hover:border-brasa
     `,
 
     menuCardBody: "p-[10px_12px] text-left",
-    menuCardName: "text-massa text-sm font-semibold mb-1",
+    menuCardName: "text-massa text-sm font-semibold mb-1 line-clamp-2 break-words",
     menuCardPrice: "text-brasa-forte text-sm font-bold",
 
     pageWrapper: `
@@ -169,7 +171,7 @@ export const OrderStyle = {
 
     erroSpan: "text-tomate text-sm",
 
-    itemVazio: "text-massa0 text-sm italic",
+    itemVazio: "text-massa-suave text-sm",
 
     avisoLogin: `
         flex items-center gap-3
@@ -182,11 +184,11 @@ export const OrderStyle = {
 
     itemLinha: `
         flex justify-between items-center
-        text-brasa-forte text-sm
+        text-massa text-sm
         py-[6px] border-b border-borda-brasa
     `,
 
-    itemPreco: "text-manjericao font-semibold",
+    itemPreco: "text-massa-suave font-semibold tabular",
 
     itemRemover: "bg-transparent border-none text-tomate cursor-pointer text-[16px]",
 
@@ -195,7 +197,7 @@ export const OrderStyle = {
     qtyControl: "flex items-center gap-1",
 
     qtyBtn: `
-        w-6 h-6 flex items-center justify-center
+        w-11 h-11 flex items-center justify-center
         bg-forno-alto border border-borda-brasa rounded
         text-massa text-sm
         hover:bg-brasa/20 hover:border-brasa
@@ -205,7 +207,8 @@ export const OrderStyle = {
     qtyNum: "text-massa text-sm font-bold w-5 text-center",
 
     buttonVoltar: `
-        mt-4 py-3 px-8
+        flex items-center justify-center text-center
+        mt-4 min-h-12 px-8
         bg-brasa
         text-tinta text-sm font-bold
         rounded-xl
@@ -216,7 +219,7 @@ export const OrderStyle = {
         active:translate-y-px cursor-pointer
     `,
      buttonOutline: `
-        w-full mt-2 py-2 px-5
+        shrink-0 whitespace-nowrap h-11 px-5
         bg-transparent border border-borda-brasa
         text-massa-suave text-sm font-bold
         rounded-xl
@@ -226,7 +229,7 @@ export const OrderStyle = {
         cursor-pointer
     `,
      buttonOutlineTodos: `
-        w-full mt-2 py-2 px-5
+        shrink-0 whitespace-nowrap h-11 px-5
         bg-transparent border
         text-massa-suave text-sm font-bold
         rounded-xl
@@ -237,7 +240,7 @@ export const OrderStyle = {
     `,
 
     buttonOutlineActive: `
-        w-full mt-2 py-2 px-5
+        shrink-0 whitespace-nowrap h-11 px-5
         bg-brasa
         border border-brasa
         text-tinta text-sm font-bold
@@ -270,10 +273,11 @@ export const OrderConfirmationStyles = {
 
     infoTotal: "text-massa font-semibold",
 
-    infoStatus: "text-yellow-400 font-semibold capitalize",
+    infoStatus: "text-brasa-forte font-semibold capitalize",
 
     buttonVoltar: `
-        w-full mt-6 py-3
+        flex items-center justify-center text-center
+        w-full mt-6 min-h-12
         bg-brasa
         text-tinta text-sm font-bold
         rounded-xl
@@ -310,7 +314,7 @@ export const PaymentStyles = {
 
     separator: "flex items-center gap-3 my-2",
     separatorLine: "flex-1 border-0 border-t border-borda-brasa",
-    separatorText: "text-massa0 text-sm whitespace-nowrap",
+    separatorText: "text-massa-apagada text-sm whitespace-nowrap",
 
     creditCardForm: "flex flex-col gap-4",
 

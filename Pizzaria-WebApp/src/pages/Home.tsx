@@ -6,7 +6,9 @@ export default function Home() {
     return (
         <>
             <Header />
-            <HomePizza />
+            <main id="conteudo">
+                <HomePizza />
+            </main>
             <Footer />
         </>
     )

@@ -3,7 +3,7 @@ export const ReservationStyle = {
     section: `
         relative min-h-screen overflow-hidden
         flex items-center justify-center
-        bg-gradient-to-bl from-red-950 to-black
+        bg-forno
         px-6 py-16
     `,
 
@@ -73,6 +73,7 @@ export const ReservationStyle = {
     `,
 
     buttonOutline: `
+        flex items-center justify-center text-center min-h-12
         w-full mt-2 py-3
         bg-transparent border border-borda-brasa
         text-massa-suave text-sm font-bold

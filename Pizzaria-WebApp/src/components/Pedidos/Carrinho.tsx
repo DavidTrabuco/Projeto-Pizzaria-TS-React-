@@ -2,6 +2,9 @@ import { NavLink } from "react-router";
 import { OrderStyle as S } from "./style";
 import type { ItemPedido } from "../../hooks/usePedidos";
 import type { FormEvent } from "react";
+import { useDialog } from "../../hooks/useDialog";
+import { IconAviso, IconFechar, IconMais, IconMenos } from "../ui/Icons";
+import { formatarPreco } from "../../share/format";
 
 interface CarrinhoProps {
     isOpen: boolean;
@@ -32,6 +35,8 @@ export default function Carrinho({
     estaLogado,
     handleSubmit,
 }: CarrinhoProps) {
+    const cartaoRef = useDialog<HTMLDivElement>(isOpen, onClose);
+
     if (!isOpen) return null;
 
     const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -40,16 +45,14 @@ export default function Carrinho({
 
     return (
         <div className={S.backdrop} onClick={handleBackdropClick}>
-            <div className={S.card}>
-                <button className={S.closeBtn} onClick={onClose}>✕</button>
+            <div className={S.card} ref={cartaoRef} role="dialog" aria-modal="true" aria-labelledby="carrinho-titulo">
+                <button className={S.closeBtn} onClick={onClose} aria-label="Fechar carrinho"><IconFechar /></button>
 
-                <p className={S.label}>Pizza House</p>
-                <h2 className={S.subtitle}>Resumo do Pedido</h2>
-                <div className={S.divider}></div>
+                <h2 id="carrinho-titulo" className={S.subtitle}>Resumo do pedido</h2>
 
                 {!estaLogado && (
-                    <div className={S.avisoLogin}>
-                        <span>⚠️</span>
+                    <div className={S.avisoLogin} role="status">
+                        <IconAviso className="shrink-0" />
                         <span>
                             Você precisa estar logado para finalizar o pedido.{' '}
                             <NavLink to="/login" onClick={onClose} className={S.avisoLoginLink}>Fazer login</NavLink>
@@ -60,53 +63,52 @@ export default function Carrinho({
                 <form className={S.form} onSubmit={handleSubmit}>
 
                     <div className={S.inputGroup}>
-                        <label className={S.inputLabel}>Nome</label>
+                        <label htmlFor="pedido-nome" className={S.inputLabel}>Nome</label>
                         <input
+                            id="pedido-nome"
+                            autoComplete="name"
+                            aria-invalid={!!erros.nomeCliente}
+                            aria-describedby={erros.nomeCliente ? "pedido-nome-erro" : undefined}
                             className={S.input}
                             type="text"
                             placeholder="Seu nome completo"
                             value={nomeCliente}
                             onChange={(e) => setNomeCliente(e.target.value)}
                         />
-                        {erros.nomeCliente && <span className={S.erroSpan}>{erros.nomeCliente}</span>}
+                        {erros.nomeCliente && <span id="pedido-nome-erro" role="alert" className={S.erroSpan}>{erros.nomeCliente}</span>}
                     </div>
 
                     <div className={S.inputGroup}>
-                        <label className={S.inputLabel}>Itens Selecionados</label>
+                        <span className={S.inputLabel}>Itens selecionados</span>
                         {itens.length === 0 ? (
                             <p className={S.itemVazio}>Nenhum item selecionado ainda</p>
                         ) : (
-                            <ul>
+                            <ul className="max-h-60 overflow-y-auto">
                                 {itens.map((it) => (
                                     <li key={it.nome} className={S.itemLinha}>
-                                        <span>• {it.nome}</span>
+                                        <span className="min-w-0 break-words pr-2">{it.nome}</span>
                                         <div className={S.itemActions}>
-                                            <span className={S.itemPreco}>R$ {(it.preco * it.quantidade).toFixed(2)}</span>
+                                            <span className={S.itemPreco}>{formatarPreco(it.preco * it.quantidade)}</span>
                                             <div className={S.qtyControl}>
-                                                <button type="button" onClick={() => removerItem(it.nome)} className={S.qtyBtn}>−</button>
-                                                <span className={S.qtyNum}>{it.quantidade}</span>
-                                                <button type="button" onClick={() => adicionarItem(it.nome, it.preco)} className={S.qtyBtn}>+</button>
+                                                <button type="button" onClick={() => removerItem(it.nome)} className={S.qtyBtn} aria-label={`Remover um ${it.nome}`}><IconMenos width={16} height={16} /></button>
+                                                <span className={S.qtyNum} aria-live="polite">{it.quantidade}</span>
+                                                <button type="button" onClick={() => adicionarItem(it.nome, it.preco)} className={S.qtyBtn} aria-label={`Adicionar mais um ${it.nome}`}><IconMais width={16} height={16} /></button>
                                             </div>
                                         </div>
                                     </li>
                                 ))}
                             </ul>
                         )}
-                        {erros.itens && <span className={S.erroSpan}>{erros.itens}</span>}
+                        {erros.itens && <span role="alert" className={S.erroSpan}>{erros.itens}</span>}
                     </div>
 
                     <div className={S.inputGroup}>
-                        <label className={S.inputLabel}>Total</label>
-                        <input
-                            className={S.inputReadOnly}
-                            type="text"
-                            value={`R$ ${totalCalculado.toFixed(2)}`}
-                            readOnly
-                        />
+                        <span className={S.inputLabel}>Total</span>
+                        <p className={S.totalValor}>{formatarPreco(totalCalculado)}</p>
                     </div>
 
                     <button className={S.button} type="submit" disabled={enviando || !estaLogado}>
-                        Ir para Pagamento
+                        Ir para o pagamento
                     </button>
 
                     <button className={S.buttonCancelar} type="button" onClick={onClose}>

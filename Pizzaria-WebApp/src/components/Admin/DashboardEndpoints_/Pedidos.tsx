@@ -1,4 +1,5 @@
 import { PedidosDashboardStyles as Pedido } from "./styles"
+import { formatarPreco } from "../../../share/format"
 import useDashboardPedidos, { type StatusPedido } from "../../../hooks/useDashboardPedidos"
 
 const LABEL_STATUS: Record<StatusPedido, string> = {
@@ -36,21 +37,21 @@ export default function Pedidos() {
 
             <div className={Pedido.cardsGrid}>
                 <div className={Pedido.metricCard}>
-                    <p className={Pedido.metricCardHeader}>⏱ Aguardando</p>
+                    <p className={Pedido.metricCardHeader}>Aguardando</p>
                     <p className={Pedido.metricValue}>{totalAguardando}</p>
                 </div>
                 <div className={Pedido.metricCard}>
-                    <p className={Pedido.metricCardHeader}>🔥 Preparando</p>
+                    <p className={Pedido.metricCardHeader}>Preparando</p>
                     <p className={Pedido.metricValue}>{totalPreparando}</p>
                 </div>
                 <div className={Pedido.metricCard}>
-                    <p className={Pedido.metricCardHeader}>✓ Entregues hoje</p>
+                    <p className={Pedido.metricCardHeader}>Entregues hoje</p>
                     <p className={Pedido.metricValue}>{totalEntregues}</p>
                 </div>
                 <div className={Pedido.metricCard}>
-                    <p className={Pedido.metricCardHeader}>$ Faturamento</p>
+                    <p className={Pedido.metricCardHeader}>Faturamento</p>
                     <p className={Pedido.metricValue}>
-                        R${faturamento.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                        {formatarPreco(faturamento)}
                     </p>
                 </div>
             </div>
@@ -59,6 +60,7 @@ export default function Pedidos() {
                 <h1 className={Pedido.filterTitle}>Pedidos do dia</h1>
                 <div className={Pedido.filterRight}>
                     <select
+                        aria-label="Filtrar por status"
                         className={Pedido.filterSelect}
                         value={filtroStatus}
                         onChange={(e) => setFiltroStatus(e.target.value as StatusPedido | "todos")}
@@ -71,29 +73,29 @@ export default function Pedidos() {
                         <option value="entregue">Entregue</option>
                     </select>
                     <button className={Pedido.refreshBtn} onClick={buscarPedidos}>
-                        ↺ Atualizar
+                        Atualizar
                     </button>
                 </div>
             </div>
 
-            {erro && <p className="text-tomate text-sm">{erro}</p>}
+            {erro && <p role="alert" className="text-tomate text-sm">{erro}</p>}
 
             <div className={Pedido.tableWrapper}>
                 <table className={Pedido.table}>
                     <thead>
                         <tr>
-                            <th className={Pedido.tableTh}>#</th>
-                            <th className={Pedido.tableTh}>Cliente</th>
-                            <th className={Pedido.tableTh}>Itens</th>
-                            <th className={Pedido.tableTh}>Total</th>
-                            <th className={Pedido.tableTh}>Status</th>
+                            <th scope="col" className={Pedido.tableTh}>#</th>
+                            <th scope="col" className={Pedido.tableTh}>Cliente</th>
+                            <th scope="col" className={Pedido.tableTh}>Itens</th>
+                            <th scope="col" className={Pedido.tableTh}>Total</th>
+                            <th scope="col" className={Pedido.tableTh}>Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         {carregando && (
                             <tr>
                                 <td className={Pedido.emptyRow} colSpan={5}>
-                                    Carregando...
+                                    Carregando…
                                 </td>
                             </tr>
                         )}
@@ -109,10 +111,10 @@ export default function Pedidos() {
                                 <td className={Pedido.tableTd}>
                                     #{String(index + 1).padStart(3, "0")}
                                 </td>
-                                <td className={Pedido.tableTd}>{pedido.nomeCliente}</td>
-                                <td className={Pedido.tableTd}>{pedido.itens.join(", ")}</td>
+                                <td className={Pedido.tableTd + " break-words max-w-[10rem]"}>{pedido.nomeCliente}</td>
+                                <td className={Pedido.tableTd + " break-words max-w-xs"}>{pedido.itens.join(", ")}</td>
                                 <td className={Pedido.tableTd}>
-                                    R${pedido.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                                    {formatarPreco(pedido.total)}
                                 </td>
                                 <td className={Pedido.tableTd}>
                                     <span className={STATUS[pedido.status]}>

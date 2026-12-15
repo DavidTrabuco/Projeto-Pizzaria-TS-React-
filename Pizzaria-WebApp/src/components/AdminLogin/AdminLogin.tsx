@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { IconOlho, IconOlhoFechado } from "../ui/Icons";
 import { NavLink } from "react-router";
 import { AdminLoginStyle } from "./styles";
 import useAdminLogin from "../../hooks/useAdminLogin";
@@ -9,18 +10,15 @@ export default function AdminLogin() {
 
     return (
         <>
-            <section className={AdminLoginStyle.section}>
+            <main id="conteudo" className={AdminLoginStyle.section}>
                 <div className={AdminLoginStyle.card}>
-
-                    <p className={AdminLoginStyle.label}>Pizza House</p>
                     <h1 className={AdminLoginStyle.title}>Área ADM</h1>
-                    <div className={AdminLoginStyle.divider}></div>
                     <h2 className={AdminLoginStyle.subtitle}>Acesso restrito a funcionários autorizados</h2>
 
                     <form className={AdminLoginStyle.form} onSubmit={handleLogin}>
                         <div className={AdminLoginStyle.inputGroup}>
-                            <label className={AdminLoginStyle.inputLabel}>Usuário</label>
-                            <input
+                            <label htmlFor="adm-usuario" className={AdminLoginStyle.inputLabel}>Usuário</label>
+                            <input id="adm-usuario"
                                 className={AdminLoginStyle.input}
                                 type="text"
                                 placeholder="Digite seu usuário"
@@ -29,9 +27,9 @@ export default function AdminLogin() {
                             />
                         </div>
                         <div className={AdminLoginStyle.inputGroup}>
-                            <label className={AdminLoginStyle.inputLabel}>Senha</label>
+                            <label htmlFor="adm-senha" className={AdminLoginStyle.inputLabel}>Senha</label>
                             <div className={AdminLoginStyle.inputWrapper}>
-                                <input
+                                <input id="adm-senha"
                                     className={AdminLoginStyle.input}
                                     type={mostrarSenha ? "text" : "password"}
                                     placeholder="Digite sua senha"
@@ -40,10 +38,10 @@ export default function AdminLogin() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setMostrarSenha(!mostrarSenha)}
+                                    onClick={() => setMostrarSenha(!mostrarSenha)} aria-label="Mostrar ou ocultar senha"
                                     className={AdminLoginStyle.mostrarSenhaBtn}
                                 >
-                                    {mostrarSenha ? "🙈" : "👁️"}
+                                    {mostrarSenha ? <IconOlhoFechado /> : <IconOlho />}
                                 </button>
                             </div>
                         </div>
@@ -62,7 +60,7 @@ export default function AdminLogin() {
                     </form>
 
                 </div>
-            </section>
+            </main>
         </>
     )
 }

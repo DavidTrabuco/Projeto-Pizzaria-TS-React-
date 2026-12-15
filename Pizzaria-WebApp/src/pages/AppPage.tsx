@@ -6,7 +6,9 @@ export default function AppPage() {
     return (
         <>
             <Header />
-            <AppPromotion />
+            <main id="conteudo">
+                <AppPromotion />
+            </main>
             <Footer />
         </>
     )

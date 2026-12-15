@@ -11,16 +11,14 @@ export default function PedidoConfirmado({ pedido }: PedidoConfirmadoProps) {
     const { limparPedido } = usePedidoStore();
 
     return (
-        <section className={OrderStyle.section}>
+        <main id="conteudo" className={OrderStyle.section}>
             <div className={OrderStyle.card}>
 
-                <p className={OrderStyle.label}>Pizza House</p>
-                <h1 className={OrderStyle.title}>Pedido Confirmado</h1>
-                <div className={OrderStyle.divider}></div>
+                <h1 className={OrderStyle.title}>Pedido confirmado</h1>
+                
 
                 <div className={S.header}>
-                    <span className={S.emoji}>🍕</span>
-                    <p className={S.mensagem}>Pagamento confirmado! Seu pedido está sendo preparado.</p>
+                                        <p className={S.mensagem}>Pagamento confirmado! Seu pedido está sendo preparado.</p>
                 </div>
 
                 <div className={S.lista}>
@@ -48,13 +46,9 @@ export default function PedidoConfirmado({ pedido }: PedidoConfirmadoProps) {
                     </div>
                 </div>
 
-                <button className={S.buttonVoltar} onClick={limparPedido}>
-                    <NavLink to="/order">Fazer outro pedido</NavLink>
-                </button>
-                <button className={S.buttonVoltar} onClick={limparPedido}>
-                    <NavLink to="/">Voltar para o início</NavLink>
-                </button>
+                <NavLink to="/order" onClick={limparPedido} className={S.buttonVoltar}>Fazer outro pedido</NavLink>
+                <NavLink to="/" onClick={limparPedido} className={S.buttonVoltar}>Voltar para o início</NavLink>
             </div>
-        </section>
+        </main>
     );
 }

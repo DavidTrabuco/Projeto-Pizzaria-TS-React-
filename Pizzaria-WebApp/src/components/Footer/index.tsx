@@ -1,71 +1,58 @@
+import { NavLink } from "react-router";
 import { FooterStyle } from "./style";
 
-const HourOpen = () => {
-    return (
-        <div className={FooterStyle.hourCard}>
-            <h3 className={FooterStyle.hourBrand}>Pizzaria David </h3>
-            <p className={FooterStyle.hourSub}>Fast Food Restaurant</p>
-            <p className={FooterStyle.hourSchedule}>Tuesday – Saturday: 12:00pm – 23:00pm<br />Closed on Sunday</p>
-            <p className={FooterStyle.hourRating}>5 star rated on TripAdvisor</p>
-        </div>
-    )
-}
+const Horarios = () => (
+    <div>
+        <p className={FooterStyle.hourBrand}>Pizza House</p>
+        <p className={FooterStyle.hourSub}>Pizzaria artesanal e delivery</p>
+        <p className={FooterStyle.hourSchedule}>Terça a domingo<br />18h às 23h<br />Fechado às segundas</p>
+    </div>
+)
 
-const About = () => {
-    return (
-        <>
-            <h4 className={FooterStyle.colTitle}>About</h4>
-            <ul className={FooterStyle.colList}>
-                <li className={FooterStyle.colItemTheme}><a href="#">Fredoka One</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Special Dish</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Reservation</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Contact</a></li>
-            </ul>
-        </>
-    )
-}
+const Navegue = () => (
+    <nav aria-label="Rodapé: navegação">
+        <h2 className={FooterStyle.colTitle}>Navegue</h2>
+        <ul className={FooterStyle.colList}>
+            <li><NavLink to="/about" className={FooterStyle.colLink}>Sobre nós</NavLink></li>
+            <li><NavLink to="/reservation" className={FooterStyle.colLink}>Reservar mesa</NavLink></li>
+            <li><NavLink to="/newsletter" className={FooterStyle.colLink}>Novidades</NavLink></li>
+            <li><NavLink to="/contact" className={FooterStyle.colLink}>Contato</NavLink></li>
+        </ul>
+    </nav>
+)
 
-const Menu = () => {
-    return (
-        <>
-            <h4 className={FooterStyle.colTitle}>Menu</h4>
-            <ul className={FooterStyle.colList}>
-                <li className={FooterStyle.colItemTheme}><a href="#">Steaks</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Burgers</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Coctails</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Bar B Q</a></li>
-                <li className={FooterStyle.colItemTheme}><a href="#">Desserts</a></li>
-            </ul>
-        </>
-    )
-}
+const Cardapio = () => (
+    <nav aria-label="Rodapé: cardápio">
+        <h2 className={FooterStyle.colTitle}>Cardápio</h2>
+        <ul className={FooterStyle.colList}>
+            <li><NavLink to="/menu" className={FooterStyle.colLink}>Pizzas</NavLink></li>
+            <li><NavLink to="/menu" className={FooterStyle.colLink}>Sobremesas</NavLink></li>
+            <li><NavLink to="/menu" className={FooterStyle.colLink}>Bebidas</NavLink></li>
+            <li><NavLink to="/order" className={FooterStyle.colLink}>Fazer pedido</NavLink></li>
+        </ul>
+    </nav>
+)
 
-const Newsletter = () => {
-    return (
-        <>
-            <div>
-                <h4 className={FooterStyle.newsletterTitle}>Newsletter</h4>
-                <p className={FooterStyle.newsletterText}>Get recent news and updates.</p>
-                <input className={FooterStyle.newsletterInput} type="email" placeholder="Email Address" required />
-                <button type="submit" className={FooterStyle.newsletterBtn}>Subscribe</button>
-            </div>
-        </>
-    )
-}
+const Newsletter = () => (
+    <div>
+        <h2 className={FooterStyle.colTitle}>Receba as novidades</h2>
+        <p className={FooterStyle.newsletterText}>Sabores novos e promoções, sem spam.</p>
+        <label htmlFor="rodape-email" className="sr-only">E-mail</label>
+        <input id="rodape-email" className={FooterStyle.newsletterInput} type="email" placeholder="seu@email.com" autoComplete="email" />
+        <button type="button" className={FooterStyle.newsletterBtn}>Quero receber</button>
+    </div>
+)
 
 export default function Index() {
     return (
-        <footer className={FooterStyle.footer} style={FooterStyle.footerStyle}>
-
+        <footer className={FooterStyle.footer}>
             <div className={FooterStyle.grid}>
-                <HourOpen />
-                <About />
-                <Menu />
+                <Horarios />
+                <Navegue />
+                <Cardapio />
                 <Newsletter />
             </div>
-
-            <p className={FooterStyle.copyright}>© 2024 Pizzaria David . All rights reserved.</p>
-
+            <p className={FooterStyle.copyright}>© 2026 Pizza House. Projeto de portfólio.</p>
         </footer>
     )
 }

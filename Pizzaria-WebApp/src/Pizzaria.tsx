@@ -21,10 +21,10 @@ import DashboardReservasPages from './pages/DashboardReservas'
 import Tela500 from './components/Information/Tela_500'
 import Tela400 from './components/Information/Tela_400'
 
-//teste de comit aqui
 function App() {
     return (
         <div className="flex flex-col min-h-screen">
+            <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-brasa focus:text-tinta focus:px-4 focus:py-3 focus:rounded-xl">Pular para o conteúdo</a>
             <FAQFlutuante />
             <Routes>
                 <Route path="/" element={<Home />} />

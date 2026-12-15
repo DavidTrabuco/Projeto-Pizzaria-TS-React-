@@ -13,7 +13,7 @@ export default function AdminPages() {
                     <h2 className={DashboardStyle.sidebarLogoTitle}>Área ADM</h2>
                 </div>
 
-                <nav className={DashboardStyle.sidebarNav}>
+                <nav className={DashboardStyle.sidebarNav} aria-label="Painel administrativo">
                     <NavLink
                         to="/admin"
                         end
@@ -58,7 +58,7 @@ export default function AdminPages() {
                 </nav>
 
                 <button onClick={handleSair} className={DashboardStyle.sidebarLogout}>
-                    ↩ Sair
+                    Sair
                 </button>
             </aside>
 

@@ -1,12 +1,12 @@
 export const LoginStyle = {
 
-    backdrop: "fixed inset-0 z-50 flex items-center justify-center px-6 py-16 backdrop-blur-sm bg-black/50",
+    backdrop: "fixed inset-0 z-50 flex items-center justify-center px-6 py-16 backdrop-blur-sm bg-forno/70",
 
-    closeBtn: "absolute top-4 right-4 text-massa0 hover:text-massa text-lg transition-colors duration-200 cursor-pointer",
+    closeBtn: "absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-massa-suave hover:text-massa transition-colors duration-200 cursor-pointer",
 
     section: "relative min-h-screen bg-forno flex items-center justify-center px-6 py-16 overflow-hidden",
 
-    card: "relative z-10 w-full max-w-lg bg-forno-elevado border border-borda-brasa rounded-2xl p-8 animate-fade-up delay-1",
+    card: "relative z-10 w-full max-w-lg bg-forno-elevado border border-borda-brasa rounded-[20px] p-8 shadow-flutuante animate-fade-up delay-1",
 
     label: "text-brasa-forte text-sm mb-2 text-center animate-fade-up delay-2",
 
@@ -24,7 +24,7 @@ export const LoginStyle = {
 
     input: "w-full bg-forno-elevado border border-borda-brasa rounded-xl px-4 py-3 text-massa text-sm placeholder:text-massa-apagada focus:outline-none focus:border-brasa focus:ring-2 focus:ring-brasa/30 focus:bg-forno-alto transition-all duration-300",
 
-    mostrarSenhaBtn: "absolute right-3 top-1/2 -translate-y-1/2 text-massa-suave hover:text-brasa-forte transition-colors duration-200",
+    mostrarSenhaBtn: "absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-massa-suave hover:text-brasa-forte transition-colors duration-200 cursor-pointer",
 
     button: "w-full mt-2 py-3 bg-brasa text-tinta text-sm font-bold rounded-xl transition-all duration-300 hover:bg-brasa-forte active:translate-y-px cursor-pointer",
 

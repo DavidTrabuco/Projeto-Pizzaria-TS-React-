@@ -6,7 +6,9 @@ export default function MenuPage() {
     return (
         <>
             <Header />
-            <Menu />
+            <main id="conteudo">
+                <Menu />
+            </main>
             <Footer />
         </>
     )

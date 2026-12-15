@@ -8,7 +8,7 @@ export default function Contact() {
         <section className={ContactStyles.section} style={ContactStyles.sectionBg}>
 
             <div className={ContactStyles.header}>
-                <h2 className={ContactStyles.title}>Fale Conosco</h2>
+                <h1 className={ContactStyles.title}>Fale conosco</h1>
                 <p className={ContactStyles.subtitle}>
                     Estamos prontos para atender você! Escolha a forma que mais gosta de falar com a gente:
                 </p>
@@ -63,10 +63,10 @@ export default function Contact() {
             <div className={ContactStyles.social}>
                 <h3 className={ContactStyles.socialTitle}>Ou nos siga nas redes</h3>
                 <div className={ContactStyles.socialLinks}>
-                    <a href="#" className={ContactStyles.socialLink}>📸 Instagram</a>
-                    <a href="#" className={ContactStyles.socialLink}>📘 Facebook</a>
-                    <a href="#" className={ContactStyles.socialLink}>🐦 Twitter / X</a>
-                    <a href="#" className={ContactStyles.socialLink}>🎵 TikTok</a>
+                    <a href="#" className={ContactStyles.socialLink}>Instagram</a>
+                    <a href="#" className={ContactStyles.socialLink}>Facebook</a>
+                    <a href="#" className={ContactStyles.socialLink}>Twitter / X</a>
+                    <a href="#" className={ContactStyles.socialLink}>TikTok</a>
                 </div>
             </div>
 

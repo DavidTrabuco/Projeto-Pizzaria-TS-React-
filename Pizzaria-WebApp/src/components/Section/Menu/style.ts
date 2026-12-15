@@ -1,93 +1,57 @@
 export const MenuStyles = {
 
-    section: `
-        px-4 sm:px-8
-        py-16 pt-36
-    `,
-    sectionBg: { background: "linear-gradient(135deg, #0f0500 0%, #1a0800 30%, #2d1200 60%, #0a0300 100%)" },
+    section: "px-4 sm:px-8 pb-20 pt-36",
+    sectionBg: { background: "var(--color-forno)" },
 
-    header: `
-        text-center max-w-xl mx-auto mb-12
-        animate-fade-up delay-1
-    `,
+    header: "text-center max-w-xl mx-auto mb-12 flex flex-col items-center gap-4 animate-fade-up delay-1",
 
-    label: `
-        text-brasa text-sm
-         pb-1 mb-4 inline-block
-        hover:brightness-125
-        transition-all duration-200
-    `,
+    title: "text-massa text-[clamp(2.25rem,5vw,3.25rem)] leading-tight",
 
-    title: `
-        text-massa font-display
-        text-3xl font-bold mb-4
-
-    `,
-
-    description: "text-massa-suave text-sm leading-relaxed",
+    description: "text-massa-suave text-base leading-relaxed max-w-prose",
 
     grid: `
-        grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3
-        gap-4 sm:gap-8
-        max-w-6xl mx-auto
+        grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3
+        gap-4 sm:gap-6
+        max-w-6xl mx-auto p-0 list-none
         animate-fade-up delay-2
     `,
 
     card: `
-        bg-forno-elevado border border-borda-brasa rounded-lg sm:rounded-xl overflow-hidden
-        transition-all duration-300
-
-
-        hover:border hover:border-brasa
-        group
+        flex flex-col
+        bg-forno-elevado border border-borda-brasa rounded-[20px] overflow-hidden
+        transition-colors duration-200
+        hover:border-brasa
     `,
 
     cardImageWrapper: "w-full aspect-[4/3] overflow-hidden",
 
-    cardImage: `
-        w-full h-full object-cover brightness-90
-        transition-all duration-500
-        group-hover:brightness-110
-    `,
+    cardImage: "w-full h-full object-cover",
 
-    cardBody: "p-3 sm:p-5",
+    cardBody: "flex flex-col flex-1 p-4 sm:p-5",
 
-    cardName: `
-        text-massa text-sm sm:text-lg font-semibold mb-1
-        transition-colors duration-300
-        group-hover:text-brasa-forte
-    `,
+    cardName: "text-massa font-display text-xl leading-snug mb-1 break-words",
 
-    cardMeta: "text-massa-suave text-sm mb-2 sm:mb-4 hidden sm:block",
+    cardMeta: "text-massa-suave text-sm mb-3",
 
-    pricing: "flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5",
+    pricing: "flex items-baseline gap-3 mb-4 mt-auto",
 
-    price: `
-        text-brasa text-sm sm:text-lg font-bold
-        transition-colors duration-300
-        group-hover:text-brasa-forte
-    `,
+    price: "text-brasa text-xl font-bold tabular",
 
-    oldPrice: "text-massa-apagada text-sm sm:text-sm line-through hidden sm:inline",
+    oldPrice: "text-massa-apagada text-sm line-through tabular",
 
     button: `
-        bg-brasa hover:bg-brasa-forte
-
-        active:translate-y-px
-        text-tinta text-sm sm:text-sm font-semibold
-        px-3 sm:px-6 py-1.5 sm:py-2 rounded
-        w-full sm:w-auto
-        transition-all duration-300
+        h-12 w-full px-5
+        bg-brasa text-tinta text-sm font-semibold rounded-xl
+        transition-colors duration-200
+        hover:bg-brasa-forte active:translate-y-px
+        cursor-pointer
     `,
 
     buttonLogin: `
-        block rounded-full
-        bg-transparent border border-borda-brasa
-        px-6 py-2.5
+        inline-flex items-center h-12 px-6
+        rounded-xl border border-borda-brasa bg-transparent
         text-sm font-semibold text-massa
-        transition-all duration-300
-        hover:border-brasa hover:text-brasa-forte
-
-        cursor-pointer mt-4 mx-auto
+        transition-colors duration-200
+        hover:border-brasa
     `,
 }

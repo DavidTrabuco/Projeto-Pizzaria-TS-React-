@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import { ReservationStyle as S } from "./style";
 import { mascaraTelefone } from "./utils";
+import { IconAviso } from "../ui/Icons";
 import { useReservation } from "../../hooks/useReservation";
 
 export default function Reservation() {
@@ -10,18 +11,15 @@ export default function Reservation() {
 
     return (
         <>
-            <section className={S.section}>
+            <main id="conteudo" className={S.section}>
                 <div className={S.card}>
 
-                    <p className={S.label}>Pizza House</p>
-                    <h1 className={S.title}>Reserva</h1>
-                    <div className={S.divider}></div>
-                    <h2 className={S.subtitle}>Faça a sua reserva</h2>
-                    <br />
+                    <h1 className={S.title}>Reservar mesa</h1>
+                    <p className={S.subtitle}>Funcionamos de terça a domingo, das 18h às 23h.</p>
 
                     {!estaLogado && (
                         <div className={S.avisoLogin}>
-                            <span>⚠️</span>
+                            <IconAviso className="shrink-0" />
                             <span>
                                 Você precisa estar logado para fazer uma reserva.{' '}
                                 <NavLink to="/login" className={S.avisoLoginLink}>Fazer login</NavLink>
@@ -29,35 +27,38 @@ export default function Reservation() {
                         </div>
                     )}
 
-                    {enviando && <p className={S.sucess}>Enviando reserva...</p>}
-                    {enviado && <p className={S.sucess}>Reserva realizada com sucesso!</p>}
+                    {enviando && <p role="status" className={S.sucess}>Enviando reserva…</p>}
+                    {enviado && <p role="status" className={S.sucess}>Reserva realizada com sucesso!</p>}
 
                     <form className={S.form} onSubmit={handleSubmit}>
                         <div className={S.inputGroup}>
-                            <label className={S.inputLabel}>Nome</label>
+                            <label htmlFor="res-nome" className={S.inputLabel}>Nome</label>
                             <input
+                                id="res-nome"
                                 className={S.input}
                                 type="text"
-                                placeholder="Em qual nome estará reservado a mesa"
+                                placeholder="Nome para a reserva" autoComplete="name"
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
                             />
-                            {erros.nome && <span style={{ color: 'red' }}>{erros.nome}</span>}
+                            {erros.nome && <span role="alert" className={S.erro}>{erros.nome}</span>}
                         </div>
                         <div className={S.inputGroup}>
-                            <label className={S.inputLabel}>Pessoas</label>
+                            <label htmlFor="res-pessoas" className={S.inputLabel}>Pessoas</label>
                             <input
+                                id="res-pessoas"
                                 className={S.input}
                                 type="number"
-                                placeholder="Digite quantas pessoas estarão com vc"
+                                placeholder="Quantas pessoas?" min={1} inputMode="numeric"
                                 value={pessoas}
                                 onChange={(e) => setPessoas(e.target.value)}
                             />
-                            {erros.pessoas && <span style={{ color: 'red' }}>{erros.pessoas}</span>}
+                            {erros.pessoas && <span role="alert" className={S.erro}>{erros.pessoas}</span>}
                         </div>
                         <div className={S.inputGroup}>
-                            <label className={S.inputLabel}>Data</label>
+                            <label htmlFor="res-data" className={S.inputLabel}>Data</label>
                             <input
+                                id="res-data"
                                 className={S.input}
                                 type="date"
                                 min={new Date().toISOString().split('T')[0]}
@@ -65,13 +66,14 @@ export default function Reservation() {
                                 ref={dataRef}
                                 onClick={() => dataRef.current?.showPicker()}
                                 onChange={(e) => setData(e.target.value)}
-                                onKeyDown={(e) => e.preventDefault()}
+                                onKeyDown={(e) => { if (e.key !== "Tab") e.preventDefault(); }}
                             />
-                            {erros.data && <span style={{ color: 'red' }}>{erros.data}</span>}
+                            {erros.data && <span role="alert" className={S.erro}>{erros.data}</span>}
                         </div>
                         <div className={S.inputGroup}>
-                            <label className={S.inputLabel}>Horário</label>
+                            <label htmlFor="res-horario" className={S.inputLabel}>Horário</label>
                             <input
+                                id="res-horario"
                                 className={S.input}
                                 type="time"
                                 min="18:00"
@@ -80,13 +82,14 @@ export default function Reservation() {
                                 ref={horarioRef}
                                 onClick={() => horarioRef.current?.showPicker()}
                                 onChange={(e) => setHorario(e.target.value)}
-                                onKeyDown={(e) => e.preventDefault()}
+                                onKeyDown={(e) => { if (e.key !== "Tab") e.preventDefault(); }}
                             />
-                            {erros.horario && <span style={{ color: 'red' }}>{erros.horario}</span>}
+                            {erros.horario && <span role="alert" className={S.erro}>{erros.horario}</span>}
                         </div>
                         <div className={S.inputGroup}>
-                            <label className={S.inputLabel}>Contato</label>
+                            <label htmlFor="res-contato" className={S.inputLabel}>Contato</label>
                             <input
+                                id="res-contato"
                                 className={S.input}
                                 type="tel"
                                 placeholder="(XX) XXXXX-XXXX"
@@ -101,10 +104,10 @@ export default function Reservation() {
                         </button>
                         {erroLogar && <span className={S.erro}>{erroLogar}</span>}
                     </form>
-                    <button className={S.buttonOutline}><NavLink to="/">Voltar para a página inicial</NavLink></button>
+                    <NavLink to="/" className={S.buttonOutline}>Voltar para o início</NavLink>
 
                 </div>
-            </section>
+            </main>
         </>
     )
 }

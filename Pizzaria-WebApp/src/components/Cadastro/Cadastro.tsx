@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { IconOlho, IconOlhoFechado } from "../ui/Icons";
 import { NavLink } from "react-router"
 import { CadastroStyle } from "./style"
 import { useCadastro } from "../../hooks/useCadastro"
@@ -11,12 +12,9 @@ export default function Cadastro() {
 
     return (
         <>
-            <section className={CadastroStyle.section}>
+            <main id="conteudo" className={CadastroStyle.section}>
                 <div className={CadastroStyle.card}>
-
-                    <p className={CadastroStyle.label}>Pizza House</p>
                     <h1 className={CadastroStyle.title}>Cadastro</h1>
-                    <div className={CadastroStyle.divider}></div>
                     <h2 className={CadastroStyle.subtitle}>Cadastre sua conta para gerenciar suas reservas</h2>
 
                     {enviado && (
@@ -25,8 +23,8 @@ export default function Cadastro() {
 
                     <form className={CadastroStyle.form} onSubmit={handleSubmit}>
                         <div className={CadastroStyle.inputGroup}>
-                            <label className={CadastroStyle.inputLabel}>Digite seu nome para cadastro</label>
-                            <input
+                            <label htmlFor="cad-digite-seu-nome-para-cadastro" className={CadastroStyle.inputLabel}>Digite seu nome para cadastro</label>
+                            <input id="cad-digite-seu-nome-para-cadastro"
                                 className={CadastroStyle.input}
                                 type="text"
                                 placeholder="Digite seu nome "
@@ -36,8 +34,8 @@ export default function Cadastro() {
                             {erros.nome && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.nome}</span>}
                         </div>
                         <div className={CadastroStyle.inputGroup}>
-                            <label className={CadastroStyle.inputLabel}>Digite um email para cadastro</label>
-                            <input
+                            <label htmlFor="cad-digite-um-email-para-cadastro" className={CadastroStyle.inputLabel}>Digite um email para cadastro</label>
+                            <input id="cad-digite-um-email-para-cadastro"
                                 className={CadastroStyle.input}
                                 type="email"
                                 placeholder="Digite seu e-mail"
@@ -48,9 +46,9 @@ export default function Cadastro() {
                         </div>
 
                         <div className={CadastroStyle.inputGroup}>
-                            <label className={CadastroStyle.inputLabel}>Senha</label>
+                            <label htmlFor="cad-senha" className={CadastroStyle.inputLabel}>Senha</label>
                             <div className="relative">
-                                <input
+                                <input id="cad-senha"
                                     className={CadastroStyle.input}
                                     type={mostrarSenha ? "text" : "password"}
                                     placeholder="Digite sua senha"
@@ -59,18 +57,18 @@ export default function Cadastro() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setMostrarSenha(!mostrarSenha)}
+                                    onClick={() => setMostrarSenha(!mostrarSenha)} aria-label="Mostrar ou ocultar senha"
                                     className={CadastroStyle.mostrarSenhaBtn}
                                 >
-                                    {mostrarSenha ? "🙈" : "👁️"}
+                                    {mostrarSenha ? <IconOlhoFechado /> : <IconOlho />}
                                 </button>
                             </div>
                         </div>
 
                         <div className={CadastroStyle.inputGroup}>
-                            <label className={CadastroStyle.inputLabel}>Confirmar senha</label>
+                            <label htmlFor="cad-confirmar-senha" className={CadastroStyle.inputLabel}>Confirmar senha</label>
                             <div className="relative">
-                                <input
+                                <input id="cad-confirmar-senha"
                                     className={CadastroStyle.input}
                                     type={mostrarConfirm ? "text" : "password"}
                                     placeholder="Confirmar sua senha"
@@ -79,17 +77,17 @@ export default function Cadastro() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setMostrarConfirm(!mostrarConfirm)}
+                                    onClick={() => setMostrarConfirm(!mostrarConfirm)} aria-label="Mostrar ou ocultar senha"
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-massa-suave hover:text-brasa-forte transition-colors duration-200"
                                 >
-                                    {mostrarConfirm ? "🙈" : "👁️"}
+                                    {mostrarConfirm ? <IconOlhoFechado /> : <IconOlho />}
                                 </button>
                             </div>
                             {erros.senha && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.senha}</span>}
                         </div>
                         <div className={CadastroStyle.inputGroup}>
-                            <label className={CadastroStyle.inputLabel}>Digite um telefone para caso de problemas na entrega</label>
-                            <input
+                            <label htmlFor="cad-digite-um-telefone-para-caso-de-problemas-na-entrega" className={CadastroStyle.inputLabel}>Digite um telefone para caso de problemas na entrega</label>
+                            <input id="cad-digite-um-telefone-para-caso-de-problemas-na-entrega"
                                 className={CadastroStyle.input}
                                 type="tel"
                                 placeholder="(XX) XXXXX-XXXX"
@@ -111,7 +109,7 @@ export default function Cadastro() {
                     </form>
 
                 </div>
-            </section>
+            </main>
         </>
     )
 }

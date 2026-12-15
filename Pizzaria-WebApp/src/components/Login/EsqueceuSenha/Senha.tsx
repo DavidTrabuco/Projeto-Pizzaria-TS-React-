@@ -7,17 +7,15 @@ export default function SenhaScreen() {
     const { email, setEmail, senhaAtual, setSenhaAtual, novaSenha, setNovaSenha, confirmarSenha, setConfirmarSenha, erro, sucesso, carregando, handleSubmit } = useEsqueciSenha();
     return (
         <>
-            <section className={SenhaStyles.section}>
+            <main id="conteudo" className={SenhaStyles.section}>
                 <div className={SenhaStyles.card}>
-                    <p className={SenhaStyles.label}>Pizza House</p>
                     <h1 className={SenhaStyles.title}>Redefinir Senha</h1>
-                    <div className={SenhaStyles.divider}></div>
                     <h2 className={SenhaStyles.subtitle}>Digite seu e-mail, sua senha atual e escolha uma nova senha</h2>
 
                     <form onSubmit={handleSubmit} className={SenhaStyles.form}>
                         <div className={SenhaStyles.inputGroup}>
-                            <label className={SenhaStyles.inputLabel}>E-mail</label>
-                            <input
+                            <label htmlFor="sn-e-mail" className={SenhaStyles.inputLabel}>E-mail</label>
+                            <input id="sn-e-mail"
                                 className={SenhaStyles.input}
                                 type="email"
                                 placeholder="Digite seu e-mail"
@@ -27,8 +25,8 @@ export default function SenhaScreen() {
                         </div>
 
                         <div className={SenhaStyles.inputGroup}>
-                            <label className={SenhaStyles.inputLabel}>Senha Atual</label>
-                            <input
+                            <label htmlFor="sn-senha-atual" className={SenhaStyles.inputLabel}>Senha Atual</label>
+                            <input id="sn-senha-atual"
                                 className={SenhaStyles.input}
                                 type="password"
                                 placeholder="Digite sua senha atual"
@@ -38,8 +36,8 @@ export default function SenhaScreen() {
                         </div>
 
                         <div className={SenhaStyles.inputGroup}>
-                            <label className={SenhaStyles.inputLabel}>Nova Senha</label>
-                            <input
+                            <label htmlFor="sn-nova-senha" className={SenhaStyles.inputLabel}>Nova Senha</label>
+                            <input id="sn-nova-senha"
                                 className={SenhaStyles.input}
                                 type="password"
                                 placeholder="Digite sua nova senha"
@@ -49,8 +47,8 @@ export default function SenhaScreen() {
                         </div>
 
                         <div className={SenhaStyles.inputGroup}>
-                            <label className={SenhaStyles.inputLabel}>Confirmar Nova Senha</label>
-                            <input
+                            <label htmlFor="sn-confirmar-nova-senha" className={SenhaStyles.inputLabel}>Confirmar Nova Senha</label>
+                            <input id="sn-confirmar-nova-senha"
                                 className={SenhaStyles.input}
                                 type="password"
                                 placeholder="Confirme sua nova senha"
@@ -71,7 +69,7 @@ export default function SenhaScreen() {
                             </button>
                     </form>
                 </div>
-            </section>
+            </main>
         </>
     );
 }

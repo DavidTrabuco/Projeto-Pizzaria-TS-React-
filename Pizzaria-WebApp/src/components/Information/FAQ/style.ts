@@ -15,9 +15,9 @@ export const FAQStyle = {
 
     painel: `
         fixed bottom-24 right-6 z-50
-        w-80 max-h-[70vh]
-        bg-zinc-900 border border-borda-brasa
-        rounded-2xl
+        w-[calc(100vw-3rem)] sm:w-80 max-h-[70vh]
+        bg-forno-elevado border border-borda-brasa
+        rounded-[20px]
         overflow-y-auto
         flex flex-col
     `,

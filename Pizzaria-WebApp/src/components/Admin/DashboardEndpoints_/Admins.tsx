@@ -47,11 +47,11 @@ export default function Admins() {
 
             <div className={AdminDashboardStyles.usersList}>
                 {carregando && (
-                    <p className="text-massa0 text-sm">Carregando...</p>
+                    <p className="text-massa-apagada text-sm">Carregando...</p>
                 )}
 
                 {!carregando && admins.length === 0 && !erro && (
-                    <p className="text-massa0 text-sm">Nenhum administrador encontrado.</p>
+                    <p className="text-massa-apagada text-sm">Nenhum administrador encontrado.</p>
                 )}
 
                 {admins.map((admin) => (
@@ -99,14 +99,14 @@ export default function Admins() {
                                         <input
                                             className={AdminDashboardStyles.inviteInput}
                                             type="password"
-                                            placeholder="Senha atual"
+                                            aria-label="Senha atual" autoComplete="current-password" placeholder="Senha atual"
                                             value={senhaAtual}
                                             onChange={(e) => setSenhaAtual(e.target.value)}
                                         />
                                         <input
                                             className={AdminDashboardStyles.inviteInput}
                                             type="password"
-                                            placeholder="Nova senha (mín. 6 caracteres)"
+                                            aria-label="Nova senha" autoComplete="new-password" placeholder="Nova senha (mín. 6 caracteres)"
                                             value={novaSenha}
                                             onChange={(e) => setNovaSenha(e.target.value)}
                                         />
@@ -115,7 +115,7 @@ export default function Admins() {
                                             onClick={handleEditar}
                                             disabled={salvando}
                                         >
-                                            {salvando ? "Salvando..." : "Salvar"}
+                                            {salvando ? "Salvando…" : "Salvar"}
                                         </button>
                                     </div>
                                 )}
@@ -133,7 +133,7 @@ export default function Admins() {
                             className={AdminDashboardStyles.inviteInput}
                             type="email"
                             required
-                            placeholder="email@exemplo.com"
+                            aria-label="E-mail do novo admin" autoComplete="off" placeholder="email@exemplo.com"
                             value={emailConvite}
                             onChange={(e) => setEmailConvite(e.target.value)}
                         />
@@ -141,7 +141,7 @@ export default function Admins() {
                             className={AdminDashboardStyles.inviteInput}
                             type="password"
                             required
-                            placeholder="Senha"
+                            aria-label="Senha do novo admin" autoComplete="new-password" placeholder="Senha"
                             value={senhaConvite}
                             onChange={(e) => setSenhaConvite(e.target.value)}
                         />

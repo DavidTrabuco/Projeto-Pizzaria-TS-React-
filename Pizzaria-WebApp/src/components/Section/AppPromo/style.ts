@@ -5,7 +5,7 @@ export const AppPromotionStyles = {
         px-10 py-16 pt-36
         gap-16 min-h-screen
     `,
-    sectionBg: { background: "linear-gradient(135deg, #0f0500 0%, #1a0800 30%, #2d1200 60%, #0a0300 100%)" },
+    sectionBg: { background: "var(--color-forno)" },
 
     left: `
         flex flex-col
@@ -14,45 +14,45 @@ export const AppPromotionStyles = {
     `,
 
     badge: `
-        text-[#f5c518] text-sm
+        text-brasa-forte text-sm
         mb-4
     `,
 
     title: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-yellow-200
+        text-massa font-display
         text-4xl lg:text-5xl font-bold leading-tight
         mb-5
     `,
 
-    description: "text-[#a0a0a0] text-sm leading-relaxed mb-6",
+    description: "text-massa-suave text-sm leading-relaxed mb-6",
 
     list: "flex flex-col gap-2 mb-6",
 
     listItem: `
         flex items-center gap-2
-        text-[#cccccc] text-sm
+        text-massa text-sm
         transition-colors duration-200 hover:text-massa
     `,
 
-    listIcon: "text-[#f5c518]",
+    listIcon: "text-brasa-forte",
 
-    cta: "text-[#a0a0a0] text-sm mb-5",
+    cta: "text-massa-suave text-sm mb-5",
 
     buttons: "flex gap-4",
 
     btn: `
         flex items-center gap-3
-        bg-[#111111] border border-[#333333]
+        bg-forno-elevado border border-borda-brasa
         px-5 py-3 rounded-xl
         text-massa
         transition-all duration-300
-        hover:border-[#f5c518] hover:bg-[#1a1a1a]
+        hover:border-brasa hover:bg-forno-alto
 
         active:translate-y-px
     `,
 
     btnLabel: "flex flex-col leading-none",
-    btnSub: "text-[10px] text-[#a0a0a0] font-normal",
+    btnSub: "text-xs text-massa-suave font-normal",
     btnName: "text-sm font-bold",
 
     right: `

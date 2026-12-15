@@ -1,4 +1,5 @@
 import { DashboardStyle } from "./styles"
+import { formatarPreco } from "../../share/format";
 import useDashboard from "../../hooks/useDashboard";
 import type { StatusPedido } from "../../hooks/useDashboardPedidos";
 
@@ -18,13 +19,13 @@ export default function Dashboard() {
         <>
             <div className={DashboardStyle.mainHeader}>
                 <h1 className={DashboardStyle.mainTitle}>Dashboard</h1>
-                <p className={DashboardStyle.mainSubtitle}>Bem-vindo de volta, admin</p>
+                <p className={DashboardStyle.mainSubtitle}>Resumo da operação</p>
             </div>
 
             <div className={DashboardStyle.cardsGrid}>
                 <div className={DashboardStyle.metricCard}>
                     <p className={DashboardStyle.metricLabel}>Faturamento total</p>
-                    <p className={DashboardStyle.metricValue}>R$ {faturamentoTotal.toFixed(2)}</p>
+                    <p className={DashboardStyle.metricValue}>{formatarPreco(faturamentoTotal)}</p>
                     <p className={DashboardStyle.metricSub}>este mês</p>
                 </div>
                 <div className={DashboardStyle.metricCard}>
@@ -42,35 +43,36 @@ export default function Dashboard() {
             <div className="flex items-center justify-between mb-3">
                 <p className={DashboardStyle.sectionTitle}>Últimos pedidos</p>
                 <input
-                    type="text"
-                    placeholder="Buscar por cliente..."
+                    type="search"
+                    aria-label="Buscar pedido por cliente"
+                    placeholder="Buscar por cliente…"
                     value={nomePedido}
                     onChange={(e) => setNomePedido(e.target.value)}
-                    className="bg-forno-elevado border border-borda-brasa rounded-lg px-3 py-1.5 text-sm text-massa-suave placeholder:text-massa0 outline-none focus:border-brasa"
+                    className="bg-forno-elevado border border-borda-brasa rounded-xl px-3 h-11 text-sm text-massa-suave placeholder:text-massa-apagada outline-none focus:border-brasa"
                 />
             </div>
             <div className={DashboardStyle.tableWrapper}>
                 <table className={DashboardStyle.table}>
                     <thead>
                         <tr>
-                            <th className={DashboardStyle.tableTh}>Nº</th>
-                            <th className={DashboardStyle.tableTh}>Cliente</th>
-                            <th className={DashboardStyle.tableTh}>Itens</th>
-                            <th className={DashboardStyle.tableTh}>Total</th>
-                            <th className={DashboardStyle.tableTh}>Status</th>
+                            <th scope="col" className={DashboardStyle.tableTh}>Nº</th>
+                            <th scope="col" className={DashboardStyle.tableTh}>Cliente</th>
+                            <th scope="col" className={DashboardStyle.tableTh}>Itens</th>
+                            <th scope="col" className={DashboardStyle.tableTh}>Total</th>
+                            <th scope="col" className={DashboardStyle.tableTh}>Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         {carregando && (
                             <tr>
-                                <td className={DashboardStyle.tableTd} colSpan={5} style={{ textAlign: 'center', color: '#6b7280' }}>
-                                    Carregando...
+                                <td className={DashboardStyle.tableTd} colSpan={5} style={{ textAlign: 'center', color: 'var(--color-massa-suave)' }}>
+                                    Carregando…
                                 </td>
                             </tr>
                         )}
                         {!carregando && ultimosPedidos.length === 0 && (
                             <tr>
-                                <td className={DashboardStyle.tableTd} colSpan={5} style={{ textAlign: 'center', color: '#6b7280' }}>
+                                <td className={DashboardStyle.tableTd} colSpan={5} style={{ textAlign: 'center', color: 'var(--color-massa-suave)' }}>
                                     Nenhum pedido ainda
                                 </td>
                             </tr>
@@ -80,10 +82,10 @@ export default function Dashboard() {
                                 <td className={DashboardStyle.tableTd}>
                                     #{String(index + 1).padStart(3, "0")}
                                 </td>
-                                <td className={DashboardStyle.tableTd}>{pedido.nomeCliente}</td>
-                                <td className={DashboardStyle.tableTd}>{pedido.itens.join(", ")}</td>
+                                <td className={DashboardStyle.tableTd + " break-words max-w-[10rem]"}>{pedido.nomeCliente}</td>
+                                <td className={DashboardStyle.tableTd + " break-words max-w-xs"}>{pedido.itens.join(", ")}</td>
                                 <td className={DashboardStyle.tableTd}>
-                                    R$ {pedido.total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                                    {formatarPreco(pedido.total)}
                                 </td>
                                 <td className={DashboardStyle.tableTd}>
                                     <span className={pedido.status === "entregue" ? DashboardStyle.badgeGreen : DashboardStyle.badgeAmber}>

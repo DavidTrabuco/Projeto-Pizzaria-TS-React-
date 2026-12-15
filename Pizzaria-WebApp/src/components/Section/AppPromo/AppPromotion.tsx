@@ -49,7 +49,7 @@ export default function AppPromotion() {
 
                     <div className={AppPromotionStyles.buttons}>
                         <button className={AppPromotionStyles.btn}>
-                            <span>📱</span>
+                            
                             <span className={AppPromotionStyles.btnLabel}>
                                 <span className={AppPromotionStyles.btnSub}>DISPONÍVEL NO</span>
                                 <span className={AppPromotionStyles.btnName}>99Food</span>
@@ -57,7 +57,7 @@ export default function AppPromotion() {
                         </button>
 
                         <button className={AppPromotionStyles.btn}>
-                            <span>📱</span>
+                            
                             <span className={AppPromotionStyles.btnLabel}>
                                 <span className={AppPromotionStyles.btnSub}>DISPONÍVEL NO</span>
                                 <span className={AppPromotionStyles.btnName}>iFood</span>

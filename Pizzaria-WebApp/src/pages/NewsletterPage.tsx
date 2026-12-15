@@ -6,7 +6,9 @@ export default function NewsletterPage() {
     return (
         <>
             <Header />
-            <Newsletter />
+            <main id="conteudo">
+                <Newsletter />
+            </main>
             <Footer />
         </>
     )

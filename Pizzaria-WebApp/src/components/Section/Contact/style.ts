@@ -3,7 +3,7 @@ export const ContactStyles = {
     section: `
         px-10 py-16 pt-36
     `,
-    sectionBg: { background: "linear-gradient(135deg, #0f0500 0%, #1a0800 30%, #2d1200 60%, #0a0300 100%)" },
+    sectionBg: { background: "var(--color-forno)" },
 
     header: `
         text-center max-w-xl mx-auto mb-12
@@ -26,7 +26,7 @@ export const ContactStyles = {
 
     card: `
         flex flex-col gap-1
-        border border-gray-200/20 rounded-xl
+        border border-borda-brasa rounded-xl
         p-6
         bg-forno-elevado backdrop-blur-sm
         transition-all duration-300
@@ -40,7 +40,7 @@ export const ContactStyles = {
     cardHours: "text-massa text-sm",
 
     cardLink: `
-        text-brasa-forte text-sm font-semibold mt-2 w-fit
+        inline-flex items-center min-h-11 text-brasa-forte text-sm font-semibold w-fit
         hover:underline hover:text-brasa-forte
         transition-colors duration-200
     `,
@@ -48,7 +48,7 @@ export const ContactStyles = {
     social: "text-center max-w-xl mx-auto mb-12",
 
     socialTitle: `
-        text-transparent bg-clip-text bg-gradient-to-r from-white to-yellow-200
+        text-massa font-display
         text-xl font-bold mb-5
     `,
 
@@ -56,11 +56,11 @@ export const ContactStyles = {
 
     socialLink: `
         flex items-center gap-2
-        border border-gray-50/50 rounded-full
+        border border-borda-brasa rounded-full
         px-5 py-2
         text-sm font-medium text-massa
         transition-all duration-300
-        hover:border-[#f5c518] hover:bg-yellow-500/10
+        hover:border-brasa hover:bg-brasa/10
 
         active:translate-y-px
     `,

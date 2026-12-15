@@ -6,7 +6,9 @@ export default function AboutUsPage() {
     return (
         <>
             <Header />
-            <AboutUs />
+            <main id="conteudo">
+                <AboutUs />
+            </main>
             <Footer />
         </>
     )

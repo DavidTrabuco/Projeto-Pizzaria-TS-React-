@@ -5,6 +5,8 @@ import { usePedidos } from "../../hooks/usePedidos";
 import PedidoConfirmado from "./PedidoConfirmado";
 import Pagamentos from "./Pagamentos";
 import Carrinho from "./Carrinho";
+import { IconCarrinho, IconVoltar } from "../ui/Icons";
+import { formatarPreco } from "../../share/format";
 
 export default function Pedidos() {
     const [carrinhoAberto, setCarrinhoAberto] = useState(false);
@@ -35,46 +37,44 @@ export default function Pedidos() {
     }
 
     return (
-        <section className={S.section}>
+        <main id="conteudo" className={S.section}>
             <div className={S.pageWrapper}>
 
-                <p className={S.label}>Pizza House</p>
-                <h1 className={S.title}>Fazer Pedido</h1>
-                <div className={S.divider}></div>
+                <h1 className={S.title}>Fazer pedido</h1>
 
                 <div className={S.sectionRow}>
-                    <NavLink to="/menu" className={S.buttonVoltarSmall}>← Voltar</NavLink>
-                    <p className={S.sectionLabel}>Selecione os itens</p>
+                    <NavLink to="/menu" className={S.buttonVoltarSmall}><IconVoltar width={16} height={16} /> Voltar</NavLink>
+                    <p className={S.sectionLabel}>Toque para adicionar</p>
                     <div className={S.cartBtnWrapper}>
                         <button
                             onClick={() => setCarrinhoAberto(true)}
-                            aria-label="Abrir carrinho"
+                            aria-label={`Abrir carrinho, ${itens.reduce((acc, i) => acc + i.quantidade, 0)} itens`}
                             className={S.cartBtnGrid}
                         >
-                            🛒
+                            <IconCarrinho width={22} height={22} />
                         </button>
                         {itens.length > 0 && (
-                            <span className={S.cartBadge}>{itens.reduce((acc, i) => acc + i.quantidade, 0)}</span>
+                            <span className={S.cartBadge} aria-hidden="true">{itens.reduce((acc, i) => acc + i.quantidade, 0)}</span>
                         )}
                     </div>
                 </div>
-                <div className={S.buttonGrid}>
-                    <button onClick={() => setCategoriaFiltro("Todos")} className={categoriaFiltro === "Todos" ? S.buttonOutlineActive : S.buttonOutline}>
-                        Todos
-                    </button>
-                    <button onClick={() => setCategoriaFiltro("Pizza")} className={categoriaFiltro === "Pizza" ? S.buttonOutlineActive : S.buttonOutline}>
-                        Pizza
-                    </button>
-                    <button onClick={() => setCategoriaFiltro("Sobremesa")} className={categoriaFiltro === "Sobremesa" ? S.buttonOutlineActive : S.buttonOutline}>
-                        Sobremesa
-                    </button>
-                    <button onClick={() => setCategoriaFiltro("Bebidas")} className={categoriaFiltro === "Bebidas" ? S.buttonOutlineActive : S.buttonOutline}>
-                        Bebidas
-                    </button>
+                <div className={S.buttonGrid} role="group" aria-label="Filtrar por categoria">
+                    {["Todos", "Pizza", "Sobremesa", "Bebidas"].map((cat) => (
+                        <button
+                            key={cat}
+                            type="button"
+                            aria-pressed={categoriaFiltro === cat}
+                            onClick={() => setCategoriaFiltro(cat)}
+                            className={categoriaFiltro === cat ? S.buttonOutlineActive : S.buttonOutline}
+                        >
+                            {cat}
+                        </button>
+                    ))}
                 </div>
 
 
                 <div className={S.menuGrid}>
+                    {pratosFiltrados.length === 0 && <p className={S.itemVazio}>Nenhum item nesta categoria.</p>}
                     {pratosFiltrados.map((prato) => (
                         <button
                             key={prato.id}
@@ -82,10 +82,10 @@ export default function Pedidos() {
                             onClick={() => adicionarItem(prato.cardName, prato.preco)}
                             className={S.menuCard}
                         >
-                            <img src={prato.img} alt={prato.cardName} style={{ width: '100%', height: '100px', objectFit: 'cover' }} />
+                            <img src={prato.img} alt="" loading="lazy" width={300} height={200} className="w-full h-28 object-cover" />
                             <div className={S.menuCardBody}>
-                                <p className={S.menuCardName}>{prato.cardName}</p>
-                                <p className={S.menuCardPrice}>R$ {prato.preco.toFixed(2)}</p>
+                                <p className={S.menuCardName} title={prato.cardName}>{prato.cardName}</p>
+                                <p className={S.menuCardPrice}>{formatarPreco(prato.preco)}</p>
                             </div>
                         </button>
                     ))}
@@ -110,6 +110,6 @@ export default function Pedidos() {
                 estaLogado={estaLogado}
                 handleSubmit={handleSubmit}
             />
-        </section>
+        </main>
     );
 }

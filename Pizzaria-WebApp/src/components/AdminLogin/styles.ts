@@ -1,6 +1,6 @@
 export const AdminLoginStyle = {
 
-    section: "relative min-h-screen bg-gradient-to-br from-gray-950 to-black flex items-center justify-center px-6 py-16 overflow-hidden",
+    section: "relative min-h-screen bg-forno flex items-center justify-center px-6 py-16 overflow-hidden",
 
     card: "relative z-10 w-full max-w-lg bg-forno-elevado border border-borda-brasa rounded-2xl p-8 animate-fade-up delay-1",
 
@@ -26,7 +26,7 @@ export const AdminLoginStyle = {
 
     inputWrapper: "relative flex items-center",
 
-    mostrarSenhaBtn: "absolute right-3 text-massa-suave hover:text-brasa-forte transition-colors duration-200",
+    mostrarSenhaBtn: "absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center cursor-pointer text-massa-suave hover:text-brasa-forte transition-colors duration-200",
 
     loading: "text-massa-suave text-sm text-center mt-4",
 

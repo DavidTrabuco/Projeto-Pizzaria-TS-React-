@@ -1,3 +1,4 @@
+import Modal from "../../ui/Modal";
 import { useDashboardReservas, extrairData, extrairHorario, type Reserva } from "../../../hooks/useDashboardReservas";
 import { ReservasStyles as S } from "./styles";
 import { mascaraTelefone } from "./utils";
@@ -42,8 +43,8 @@ export default function Reservas() {
                             {MESES[mesSelecionado.getMonth()]} {mesSelecionado.getFullYear()}
                         </h2>
                         <div className={S.calendarNav}>
-                            <button className={S.calendarNavBtn} onClick={mesAnterior}>‹</button>
-                            <button className={S.calendarNavBtn} onClick={proximoMes}>›</button>
+                            <button className={S.calendarNavBtn} onClick={mesAnterior} aria-label="Mês anterior">‹</button>
+                            <button className={S.calendarNavBtn} onClick={proximoMes} aria-label="Próximo mês">›</button>
                         </div>
                     </div>
 
@@ -89,7 +90,7 @@ export default function Reservas() {
                                 <p className="text-sm text-tomate">{erroApi}</p>
                                 <button
                                     onClick={buscarReservas}
-                                    className="text-sm text-massa-suave border border-borda-brasa px-4 py-2 rounded-xl hover:border-gray-500 transition-all cursor-pointer"
+                                    className="text-sm text-massa-suave border border-borda-brasa px-4 py-2 rounded-xl hover:border-brasa transition-all cursor-pointer"
                                 >
                                     Tentar novamente
                                 </button>
@@ -97,7 +98,7 @@ export default function Reservas() {
                         )}
 
                         {!carregando && !erroApi && reservasMes.length === 0 && (
-                            <p className="text-sm text-massa0 text-center py-8">
+                            <p className="text-sm text-massa-apagada text-center py-8">
                                 Nenhuma reserva neste mês.
                             </p>
                         )}
@@ -143,9 +144,8 @@ export default function Reservas() {
 
             {/* ── MODAL: DETALHES DA RESERVA ─────────────────────── */}
             {mostrarDetalhes && (
-                <div className={S.modalOverlay} onClick={() => setMostrarDetalhes('')}>
-                    <div className={S.modal} onClick={e => e.stopPropagation()}>
-                        <h2 className={S.modalTitle}>Detalhes da Reserva</h2>
+                <Modal onClose={() => setMostrarDetalhes('')} titleId="modal-detalhes" overlayClass={S.modalOverlay} panelClass={S.modal}>
+                        <h2 id="modal-detalhes" className={S.modalTitle}>Detalhes da reserva</h2>
                         <pre className="text-sm text-massa-suave whitespace-pre-wrap leading-6">
                             {mostrarDetalhes}
                         </pre>
@@ -154,20 +154,18 @@ export default function Reservas() {
                                 Fechar
                             </button>
                         </div>
-                    </div>
-                </div>
+                </Modal>
             )}
 
             {/* ── MODAL: NOVA RESERVA ─────────────────────────────── */}
             {modalAberto && (
-                <div className={S.modalOverlay} onClick={fecharModal}>
-                    <div className={S.modal} onClick={e => e.stopPropagation()}>
-                        <h2 className={S.modalTitle}>Nova Reserva</h2>
+                <Modal onClose={fecharModal} titleId="modal-nova" overlayClass={S.modalOverlay} panelClass={S.modal}>
+                        <h2 id="modal-nova" className={S.modalTitle}>Nova reserva</h2>
 
                         <form onSubmit={handleSubmit} className="space-y-3">
                             <div className={S.modalGroup}>
-                                <label className={S.modalLabel}>Nome</label>
-                                <input
+                                <label htmlFor="nr-nome" className={S.modalLabel}>Nome</label>
+                                <input id="nr-nome"
                                     className={S.modalInput}
                                     placeholder="Nome completo"
                                     value={nome}
@@ -178,8 +176,8 @@ export default function Reservas() {
 
                             <div className={S.modalRow}>
                                 <div className={S.modalGroup}>
-                                    <label className={S.modalLabel}>Data</label>
-                                    <input
+                                    <label htmlFor="nr-data" className={S.modalLabel}>Data</label>
+                                    <input id="nr-data"
                                         className={S.modalInput}
                                         type="date"
                                         value={data}
@@ -188,8 +186,8 @@ export default function Reservas() {
                                     {erros.data && <span className={S.modalError}>{erros.data}</span>}
                                 </div>
                                 <div className={S.modalGroup}>
-                                    <label className={S.modalLabel}>Horário</label>
-                                    <input
+                                    <label htmlFor="nr-horario" className={S.modalLabel}>Horário</label>
+                                    <input id="nr-horario"
                                         className={S.modalInput}
                                         type="time"
                                         value={horario}
@@ -201,8 +199,8 @@ export default function Reservas() {
 
                             <div className={S.modalRow}>
                                 <div className={S.modalGroup}>
-                                    <label className={S.modalLabel}>Pessoas</label>
-                                    <input
+                                    <label htmlFor="nr-pessoas" className={S.modalLabel}>Pessoas</label>
+                                    <input id="nr-pessoas"
                                         className={S.modalInput}
                                         type="number"
                                         min={1}
@@ -214,8 +212,8 @@ export default function Reservas() {
                                     {erros.pessoas && <span className={S.modalError}>{erros.pessoas}</span>}
                                 </div>
                                 <div className={S.modalGroup}>
-                                    <label className={S.modalLabel}>Contato</label>
-                                    <input
+                                    <label htmlFor="nr-contato" className={S.modalLabel}>Contato</label>
+                                    <input id="nr-contato"
                                         className={S.modalInput}
                                         placeholder="(11) 99999-0000"
                                         value={contato}
@@ -234,8 +232,7 @@ export default function Reservas() {
                                 </button>
                             </div>
                         </form>
-                    </div>
-                </div>
+                </Modal>
             )}
         </div>
     );

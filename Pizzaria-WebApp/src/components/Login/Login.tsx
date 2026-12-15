@@ -1,6 +1,8 @@
 import { NavLink } from "react-router";
 import { LoginStyle } from "./styles";
 import useUsuarioLogin from "../../hooks/useLogin";
+import { useDialog } from "../../hooks/useDialog";
+import { IconFechar, IconOlho, IconOlhoFechado } from "../ui/Icons";
 
 interface LoginProps {
     isOpen: boolean;
@@ -10,6 +12,8 @@ interface LoginProps {
 export default function Login({ isOpen, onClose }: LoginProps) {
     const { email, setEmail, senha, setSenha, erro, carregando, handleLogin, mostrarSenha, setMostrarSenha } = useUsuarioLogin();
 
+    const cartaoRef = useDialog<HTMLDivElement>(isOpen, onClose);
+
     if (!isOpen) return null;
 
     const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -18,31 +22,31 @@ export default function Login({ isOpen, onClose }: LoginProps) {
 
     return (
         <div className={LoginStyle.backdrop} onClick={handleBackdropClick}>
-            <div className={LoginStyle.card}>
+            <div className={LoginStyle.card} ref={cartaoRef} role="dialog" aria-modal="true" aria-labelledby="login-titulo">
 
-                <button className={LoginStyle.closeBtn} onClick={onClose}>✕</button>
+                <button className={LoginStyle.closeBtn} onClick={onClose} aria-label="Fechar"><IconFechar /></button>
 
-                <p className={LoginStyle.label}>Pizza House</p>
-                <h1 className={LoginStyle.title}>Login</h1>
-                <div className={LoginStyle.divider}></div>
-                <h2 className={LoginStyle.subtitle}>Acesse sua conta para gerenciar suas reservas</h2>
+                <h2 id="login-titulo" className={LoginStyle.title}>Entrar</h2>
+                <p className={LoginStyle.subtitle}>Acesse sua conta para pedir e gerenciar suas reservas.</p>
 
                 <form className={LoginStyle.form} onSubmit={handleLogin}>
                     <div className={LoginStyle.inputGroup}>
-                        <label className={LoginStyle.inputLabel}>E-mail</label>
+                        <label htmlFor="login-email" className={LoginStyle.inputLabel}>E-mail</label>
                         <input
+                            id="login-email" autoComplete="email"
                             className={LoginStyle.input}
                             type="email"
                             placeholder="Digite seu e-mail"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
-                        {erro && <p className={LoginStyle.error}>{erro}</p>}
+                        
                     </div>
                     <div className={LoginStyle.inputGroup}>
-                        <label className={LoginStyle.inputLabel}>Senha</label>
+                        <label htmlFor="login-senha" className={LoginStyle.inputLabel}>Senha</label>
                         <div className="relative">
                             <input
+                                id="login-senha" autoComplete="current-password"
                                 className={LoginStyle.input}
                                 type={mostrarSenha ? "text" : "password"}
                                 placeholder="Digite sua senha"
@@ -53,20 +57,24 @@ export default function Login({ isOpen, onClose }: LoginProps) {
                                 type="button"
                                 onClick={() => setMostrarSenha(!mostrarSenha)}
                                 className={LoginStyle.mostrarSenhaBtn}
+                                aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                                aria-pressed={mostrarSenha}
                             >
-                                {mostrarSenha ? "🙈" : "👁️"}
+                                {mostrarSenha ? <IconOlhoFechado /> : <IconOlho />}
                             </button>
                         </div>
                         <NavLink to="/cadastro" className={LoginStyle.anchor} onClick={onClose}>
-                            Sua primeira vez - Se cadastre
+                            Primeira vez? Crie sua conta
                         </NavLink>
                         <NavLink to="/esqueciSenha" className={LoginStyle.anchor} onClick={onClose}>
                             Esqueceu sua senha?
                         </NavLink>
                     </div>
 
+                    {erro && <p role="alert" className={LoginStyle.error}>{erro}</p>}
+
                     <button className={LoginStyle.button} type="submit" disabled={carregando}>
-                        {carregando ? 'Entrando...' : 'Acessar'}
+                        {carregando ? 'Entrando…' : 'Entrar'}
                     </button>
 
 

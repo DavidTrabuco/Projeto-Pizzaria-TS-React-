@@ -2,30 +2,25 @@ export const Tela500Styles = {
 
     grid: `
         flex flex-col items-center justify-center
-        w-full h-screen
-        bg-gradient-to-br from-gray-900 to-black
+        w-full min-h-svh px-6
+        bg-forno
     `,
 
     card: `
-        bg-gradient-to-bl from-gray-850 to-black
-        p-10 rounded-2xl
-
+        max-w-md
         text-center
-        animate-fade-in
+        animate-fade-up
     `,
 
-    title: "text-6xl font-bold mb-4",
+    title: "text-[clamp(2.5rem,7vw,4rem)] leading-tight text-massa mb-4",
 
-    message: "text-xl mb-6",
-
-    subtitle: "text-lg text-massa-suave font-bold",
+    message: "text-lg text-massa-suave mb-8",
 
     button: `
-        mt-6 px-6 py-3
-        bg-gradient-to-r from-blue-600 to-blue-500
-        text-massa font-semibold rounded-lg
-        shadow-md
-        transition-colors duration-300
-        hover:from-blue-500 hover:to-blue-400
+        inline-flex items-center justify-center
+        min-h-12 px-8
+        bg-brasa text-tinta font-semibold rounded-xl
+        transition-colors duration-200
+        hover:bg-brasa-forte active:translate-y-px
     `,
 }

@@ -31,7 +31,7 @@ export default function Cadastro() {
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
                             />
-                            {erros.nome && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.nome}</span>}
+                            {erros.nome && <span role="alert" className={CadastroStyle.erro}>{erros.nome}</span>}
                         </div>
                         <div className={CadastroStyle.inputGroup}>
                             <label htmlFor="cad-digite-um-email-para-cadastro" className={CadastroStyle.inputLabel}>Digite um email para cadastro</label>
@@ -42,7 +42,7 @@ export default function Cadastro() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
-                            {erros.email && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.email}</span>}
+                            {erros.email && <span role="alert" className={CadastroStyle.erro}>{erros.email}</span>}
                         </div>
 
                         <div className={CadastroStyle.inputGroup}>
@@ -57,7 +57,7 @@ export default function Cadastro() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setMostrarSenha(!mostrarSenha)} aria-label="Mostrar ou ocultar senha"
+                                    onClick={() => setMostrarSenha(!mostrarSenha)} aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"} aria-pressed={mostrarSenha}
                                     className={CadastroStyle.mostrarSenhaBtn}
                                 >
                                     {mostrarSenha ? <IconOlhoFechado /> : <IconOlho />}
@@ -77,13 +77,13 @@ export default function Cadastro() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setMostrarConfirm(!mostrarConfirm)} aria-label="Mostrar ou ocultar senha"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-massa-suave hover:text-brasa-forte transition-colors duration-200"
+                                    onClick={() => setMostrarConfirm(!mostrarConfirm)} aria-label={mostrarConfirm ? "Ocultar confirmação de senha" : "Mostrar confirmação de senha"} aria-pressed={mostrarConfirm}
+                                    className={CadastroStyle.mostrarSenhaBtn}
                                 >
                                     {mostrarConfirm ? <IconOlhoFechado /> : <IconOlho />}
                                 </button>
                             </div>
-                            {erros.senha && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.senha}</span>}
+                            {erros.senha && <span role="alert" className={CadastroStyle.erro}>{erros.senha}</span>}
                         </div>
                         <div className={CadastroStyle.inputGroup}>
                             <label htmlFor="cad-digite-um-telefone-para-caso-de-problemas-na-entrega" className={CadastroStyle.inputLabel}>Digite um telefone para caso de problemas na entrega</label>
@@ -94,7 +94,7 @@ export default function Cadastro() {
                                 value={contato}
                                 onChange={(e) => setContato(mascaraTelefone(e.target.value))}
                             />
-                            {erros.contato && <span style={{ color: 'red' }} className={CadastroStyle.erro}>{erros.contato}</span>}
+                            {erros.contato && <span role="alert" className={CadastroStyle.erro}>{erros.contato}</span>}
                         </div>
 
                         <button className={CadastroStyle.button} type="submit">

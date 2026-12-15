@@ -34,6 +34,7 @@ export default function Reservas() {
 
     return (
         <div className={S.container}>
+            <h1 className="sr-only">Reservas</h1>
             <div className={S.layout}>
 
                 {/* ── CALENDÁRIO ─────────────────────────────────── */}

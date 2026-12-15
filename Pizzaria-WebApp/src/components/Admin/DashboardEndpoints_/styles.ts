@@ -3,7 +3,7 @@ export const AdminDashboardStyles = {
 
     header: "flex items-center justify-between mb-6",
     headerTitle: "text-base font-semibold text-massa",
-    inviteTopBtn: "flex items-center gap-2 px-4 py-2 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
+    inviteTopBtn: "flex items-center gap-2 px-4 min-h-11 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
 
     usersList: "space-y-3",
     userCard: "flex items-center gap-4 bg-forno-elevado border border-borda-brasa rounded-xl p-4 hover:border-borda-brasa transition-all",
@@ -33,7 +33,7 @@ export const CardapioDashboardStyles = {
     container: "w-full p-0 sm:p-2 space-y-6",
     header: "flex items-center justify-between mb-6",
     headerTitle: "text-base font-semibold text-massa",
-    addBtn: "flex items-center gap-2 px-4 py-2 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
+    addBtn: "flex items-center gap-2 px-4 min-h-11 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
 
     grid: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4",
     card: "bg-forno-elevado border border-borda-brasa rounded-xl p-4 flex flex-col gap-3 hover:border-borda-brasa transition-all",
@@ -58,8 +58,8 @@ export const PedidosDashboardStyles = {
     filterBar: "flex items-center justify-between gap-3 flex-wrap",
     filterTitle: "text-base font-semibold text-massa",
     filterRight: "flex items-center gap-2",
-    filterSelect: "bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl px-3 py-2 cursor-pointer focus:outline-none focus:border-brasa transition-all",
-    refreshBtn: "flex items-center gap-2 px-4 py-2 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
+    filterSelect: "bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl px-3 min-h-11 cursor-pointer focus:outline-none focus:border-brasa transition-all",
+    refreshBtn: "flex items-center gap-2 px-4 min-h-11 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
 
     // tabela
     tableWrapper: "border border-borda-brasa rounded-xl overflow-x-auto",
@@ -101,7 +101,7 @@ export const ReservasStyles = {
     listSection: "flex flex-col gap-4",
     listHeader: "flex items-center justify-between",
     listTitle: "text-base font-semibold text-massa",
-    novaBtn: "flex items-center gap-1.5 px-4 py-2 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
+    novaBtn: "flex items-center gap-1.5 px-4 min-h-11 bg-forno-elevado border border-borda-brasa text-massa text-sm rounded-xl hover:border-brasa hover:text-brasa-forte transition-all cursor-pointer",
 
     list: "space-y-3 max-h-[560px] overflow-y-auto pr-1",
 

@@ -30,7 +30,7 @@ export const LoginStyle = {
 
     buttonOutline: "w-full mt-2 py-3 bg-transparent border border-borda-brasa text-massa-suave text-sm font-bold rounded-xl transition-all duration-300 hover:border-brasa hover:text-massa active:translate-y-px cursor-pointer",
 
-    anchor: "text-brasa-forte text-sm text-center mt-6 block hover:text-brasa-forte underline underline-offset-4 transition-colors duration-200 cursor-pointer",
+    anchor: "text-brasa-forte text-sm text-center mt-2 py-3 block hover:text-brasa-forte underline underline-offset-4 transition-colors duration-200 cursor-pointer",
 
     erro: "text-tomate text-sm text-center mt-2",
 

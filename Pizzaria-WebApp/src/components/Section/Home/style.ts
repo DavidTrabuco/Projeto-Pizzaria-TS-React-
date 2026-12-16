@@ -7,19 +7,25 @@ export const HomeStyles = {
         flex items-end
         overflow-hidden
     `,
-
+    bgScale: `
+        absolute inset-0
+        animate-background-scale
+    `,
     sectionBackground: {
         backgroundImage: `linear-gradient(to top, rgba(20,12,9,0.96) 0%, rgba(20,12,9,0.7) 45%, rgba(20,12,9,0.45) 100%), url(${RestaurantHome})`,
-        backgroundSize: "cover",
+       
+        backgroundSize: "cover", 
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
+        
     },
 
     content: `
         relative z-10
         w-full max-w-6xl mx-auto
-        px-6 lg:px-8 pb-24 pt-40 lg:pb-32
+        px-6 lg:px-8 lg:pb-32 mb-32
         flex flex-col items-start gap-6
+        
     `,
 
     title: `

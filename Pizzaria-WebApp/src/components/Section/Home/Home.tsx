@@ -7,8 +7,8 @@ export default function Home() {
     const { showBanner, closeBanner } = useHome();
 
     return (
-        <section className={HomeStyles.section} style={HomeStyles.sectionBackground}>
-
+        <section className={HomeStyles.section} >
+            <div aria-hidden="true" className={HomeStyles.bgScale} style={HomeStyles.sectionBackground}></div>
             <div className={HomeStyles.content}>
                 <h1 className={HomeStyles.title}>A pizza que chega quente na sua porta</h1>
                 <p className={HomeStyles.lead}>

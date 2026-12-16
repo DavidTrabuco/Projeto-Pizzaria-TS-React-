@@ -70,7 +70,7 @@ export const NavBarStyles = {
     buttonGroup: "flex items-center gap-3",
 
     NavbarLogo: `
-        h-16 w-16 object-contain
+        h-32 w-32 object-contain
     `,
 
     hamburger: `

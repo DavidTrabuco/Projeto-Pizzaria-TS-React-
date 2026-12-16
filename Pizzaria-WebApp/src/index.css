@@ -22,7 +22,7 @@
   --color-manjericao: #9ccf86;
 
   --shadow-flutuante: 0 12px 32px -8px rgb(0 0 0 / 0.6);
-  --ease-forno: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cubic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -82,7 +82,7 @@ button:disabled { cursor: not-allowed; }
   to   { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-up {
-  animation: fadeUp 0.6s var(--ease-forno) both;
+  animation: fadeUp 0.6s var(--ease-cubic) both;
 }
 .delay-1 { animation-delay: 0.08s; }
 .delay-2 { animation-delay: 0.16s; }
@@ -97,3 +97,13 @@ button:disabled { cursor: not-allowed; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes backgroundScale { 
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.animate-background-scale {
+  animation: backgroundScale 14s var(--ease-cubic)  infinite alternate;;
+} 
+
